@@ -490,7 +490,8 @@ const seen = new IntersectionObserver(es => es.forEach(e => { if (!wide.matches 
 slides.forEach(s => { seen.observe(s); first.observe(s); });
 const mode = () => { settle(); const i = Math.max(0, now); document.body.classList.toggle('deck', wide.matches); slides.forEach(s => s.classList.remove('on')); if (wide.matches) { for (const v of $$('.slide video')) if (v.url?.includes('/m/')) load(v, big(v.url)); now = -1; go(i); } else { document.body.classList.remove('toned', 'sheet', 'ended'); nav.classList.remove('dark'); if (now > 0) slides[i].scrollIntoView({behavior: 'instant'}); } };
 const h = location.hash.slice(1), at = /^\d+$/.test(h) ? h - 1 : slides.findIndex(s => s.id && s.id === h); now = Math.max(0, Math.min(slides.length - 1, at)); wide.onchange = mode;
-document.readyState === 'complete' ? mode() : addEventListener('DOMContentLoaded', mode);
+mode();   // slides at once; the 3D file may still be on its way, so its scene is asked for again when it is there
+if (document.readyState !== 'complete') addEventListener('DOMContentLoaded', () => { if (wide.matches && now >= 0) announce(now); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => now >= 0 && mark(now), 150); });
 window.deck = {go, slides, settle, get now() { return now; }};   // for tests
 }
