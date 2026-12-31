@@ -600,6 +600,10 @@ const load = (v, url) => { v.url = url; v.mem = false; v.onerror = () => { if (v
 const start = v => { v.late = 0; if (!v.seen || v.held) return; if (whole) viaMemory(v); v.play().catch(() => {}); };
 const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.seen = e.isIntersecting; clearTimeout(v.late); v.late = 0; if (!v.seen) { v.pause(); return; } wide.matches && !v.first && v.closest('.slide').querySelectorAll('video').length > 1 ? v.late = setTimeout(start, 500, v) : start(v); }));   // several clips start only once the slide has arrived
 setInterval(() => { if (!document.hidden) for (const v of $$('.slide video')) if (v.seen && v.paused && !v.held && !v.late && !v.controls) start(v); }, 600);   // a clip that is in view never stands still
+setInterval(() => { if (!document.hidden) for (const v of $$('.slide video')) {   // Safari sometimes has the whole file and still does not start: load it again
+  if (!v.seen || v.held || v.paused || v.controls || v.networkState === 2 || v.currentTime !== v.was) { v.was = v.currentTime; v.still = 0; }
+  else if (++v.still >= 3) { v.still = 0; v.load(); v.play().catch(() => {}); }
+} }, 600);
 const clip = (host, name) => {
   const v = document.createElement('video');
   Object.assign(v, {poster: `media/${name}.jpg`, muted: true, loop: true, playsInline: true, preload: 'none', controls: calm && !host.closest('a')}); load(v, file(name));
