@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Gaotian (Vector) Wang">
+<meta property="og:description" content="Robotics PhD candidate at Rice University">
+<meta property="og:image" content="https://vector-wangel.github.io/slides/media/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<title>Gaotian Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+/* Light blues around Rice Blue #00205B, Rich Blue #0A509E, Medium Blue #2D78B5. Change --sky1..3 to make every slide lighter or darker.
+   One slide = one screen. --u is 1% of a 16:9 stage fitted into the window, so a slide keeps its proportions on any screen.
+   body.deck is the slide show; small windows (phones) get a normal scrolling page instead: see the last media queries. */
+:root{--sky1:#e8f1fa;--sky2:#d3e3f3;--sky3:#b9d2ea;--print1:#6fa5d9;--print2:#5893cd;--print3:#4783c0;--deep1:#2b71ae;--deep2:#1a5c9e;--deep3:#0d4889;
+ --ink:#00205b;--soft:#3f5c88;--line:rgba(0,32,91,.16);--card:rgba(255,255,255,.62);--act:#0a57ad;
+ --u:min(1vw,1.7778svh);--t:calc(4.1*var(--u));--b:max(15px,calc(1.62*var(--u)));--c:max(13px,calc(1.22*var(--u)));--g:calc(1.7*var(--u));--rad:calc(1.7*var(--u));
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-width:none;background:var(--sky2)}html::-webkit-scrollbar{display:none}
+body{margin:0;color:var(--ink);font:400 var(--b)/1.42 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.n{font-weight:700;line-height:1.05;letter-spacing:-.028em;margin:0;text-wrap:balance}
+h2{font-size:var(--t)}h2 em,h1 em{font-style:normal;color:var(--soft)}
+.text h2 em,h2.br em{display:block}
+h3{font-size:calc(2.1*var(--u));font-weight:600;line-height:1.18;letter-spacing:-.018em}
+p{margin:0;text-wrap:pretty}.title>p,h2+p.soft{text-wrap:balance}b{font-weight:600}
+a{color:inherit}.w{display:inline-block;white-space:pre}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:6px}
+#sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(176deg,var(--sky1),var(--sky2) 52%,var(--sky3))}
+/* blueprint paper: under the 3D drawings */
+#sky::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .8s ease;background:linear-gradient(rgba(255,255,255,.17) 1px,transparent 1px) 0 0/100% calc(5*var(--u)),linear-gradient(90deg,rgba(255,255,255,.17) 1px,transparent 1px) 0 0/calc(5*var(--u)) 100%,linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px) 0 0/100% calc(1*var(--u)),linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px) 0 0/calc(1*var(--u)) 100%,linear-gradient(174deg,var(--print1),var(--print2) 55%,var(--print3))}
+.sheet #sky::before{opacity:1}
+#sky::after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,var(--deep1),var(--deep2) 50%,var(--deep3));opacity:0;transition:opacity .8s ease}
+.toned #sky::after{opacity:1}
+.slide{position:relative;overflow:hidden}
+.deck{overflow:hidden}
+.deck .slide{position:fixed;inset:0;display:none;place-content:center}.deck .slide.on{display:grid}
+.in{width:calc(100*var(--u));height:calc(56.25*var(--u));padding:calc(4.2*var(--u)) calc(6*var(--u)) calc(6.2*var(--u));display:flex;flex-direction:column;justify-content:center;gap:calc(2.2*var(--u))}
+.soft{color:var(--soft)}.small{font-size:var(--c)}
+.print{--soft:#052a63;--line:rgba(0,32,91,.3);--card:rgba(255,255,255,.34);--act:#00205b}
+/* section openers on the deeper blue, and slides filled by one video */
+.open,.full{--ink:#fff;--soft:#dcebf8;--line:rgba(255,255,255,.3);--card:rgba(255,255,255,.14);--act:#fff;color:var(--ink)}
+.bleed{position:absolute;inset:0;overflow:hidden;background:#0b2a52}
+.bleed video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,18,48,.86),rgba(2,18,48,.5) 34%,rgba(2,18,48,0) 66%)}
+.top .bleed::after{background:linear-gradient(180deg,rgba(2,18,48,.88),rgba(2,18,48,.68) 40%,rgba(2,18,48,0) 80%)}
+.top.short .bleed::after{background:linear-gradient(180deg,rgba(2,18,48,.86),rgba(2,18,48,.66) 26%,rgba(2,18,48,0) 50%),linear-gradient(0deg,rgba(2,18,48,.6),rgba(2,18,48,0) 20%)}
+.wall .bleed::after{background:linear-gradient(0deg,rgba(2,18,48,.92),rgba(4,34,84,.66) 45%,rgba(4,34,84,.12) 80%)}
+.full .in{position:relative;justify-content:flex-end;gap:calc(1.3*var(--u));pointer-events:none;padding-bottom:calc(7.4*var(--u))}.full .in>*{pointer-events:auto}
+.full.top .in{justify-content:flex-start}
+.full h2{font-size:calc(5.6*var(--u));max-width:calc(62*var(--u))}.full p{max-width:calc(50*var(--u))}
+.pip{position:absolute!important;right:calc(6*var(--u));bottom:calc(7.4*var(--u));width:calc(31*var(--u))}
+/* layouts */
+.side{display:grid;grid-template-columns:calc(27*var(--u)) minmax(0,1fr);gap:calc(3.6*var(--u));align-items:center}
+.side.flip{grid-template-columns:minmax(0,1fr) calc(24*var(--u))}.side.stack{grid-template-columns:minmax(0,1fr) calc(15*var(--u))}
+.text{display:grid;gap:calc(1.5*var(--u))}
+.title{display:grid;gap:calc(1.1*var(--u));max-width:calc(80*var(--u))}
+.mid{align-items:center;text-align:center}.mid .title{justify-items:center}.mid figure.big{flex:none;width:calc(59*var(--u))}
+.row{display:flex;gap:var(--g);align-items:flex-start}
+figure{margin:0;flex:var(--r,1.78) 1 0}.in>figure{flex:none}
+.shot{position:relative;background:rgba(0,32,91,.10);border-radius:var(--rad);overflow:hidden;aspect-ratio:var(--r,1.78);box-shadow:0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17);transform:translateZ(0)}
+.shot video{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.fig{flex:var(--r) 1 0;min-width:0}.fig>.gl{border-radius:var(--rad,calc(1.6*var(--u)));overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}.sets .cap{color:var(--ink)}.sets b{display:block;font:700 calc(1.8*var(--u))/1.3 var(--font);letter-spacing:-.022em}figcaption,.cap{font-size:var(--c);line-height:1.38;color:var(--soft);margin-top:calc(.9*var(--u))}
+figcaption .big{display:block;font:700 calc(3*var(--u))/1.1 var(--font);letter-spacing:-.025em;color:var(--ink);margin-bottom:.15em}
+.facts{display:flex;flex-wrap:wrap;gap:calc(1.4*var(--u)) calc(3*var(--u));margin:0;padding:0;list-style:none}
+.facts li{font-size:var(--c);line-height:1.3;color:var(--soft);max-width:calc(16*var(--u))}
+.facts .n{display:block;font-size:calc(4.3*var(--u));color:var(--ink);margin-bottom:.06em;font-variant-numeric:tabular-nums}
+.stack .facts{flex-direction:column}
+.card{background:var(--card);border-radius:var(--rad);padding:calc(1.5*var(--u)) calc(1.8*var(--u))}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(1.1*var(--u));list-style:none;margin:0;padding:0;font-size:var(--c);line-height:1.36;color:var(--soft)}
+.steps b{display:block;color:var(--ink);font-size:calc(1.9*var(--u));letter-spacing:-.018em;margin-bottom:.2em}
+.layers{display:grid;gap:calc(.6*var(--u));font-size:var(--c);line-height:1.35;color:var(--soft)}
+.layers div{background:var(--card);border-radius:calc(1*var(--u));padding:calc(.8*var(--u)) calc(1.2*var(--u))}.layers b{display:block;color:var(--ink)}
+.bars{display:grid;gap:calc(.7*var(--u));font-size:var(--c)}
+.bars div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 1.6em;gap:.8em;align-items:center}
+.bars i{display:block;height:calc(1.5*var(--u));border-radius:99px;background:#8fb8dd;transform-origin:0 50%}.bars div:last-child i{background:var(--act)}
+/* the NVIDIA challenge: its logo and green, dark text on the green because green text is too pale on this blue */
+.nv{display:flex;align-items:center;gap:calc(1*var(--u));font-size:max(15px,calc(1.45*var(--u)));font-weight:600;color:#0b0f0a;margin-bottom:calc(.6*var(--u))}
+.nv svg{height:1.5em;width:auto;display:block}.nv span{border-left:1px solid rgba(0,0,0,.28);padding-left:calc(1*var(--u));line-height:1.7em}
+.won{display:inline-block;background:#76b900;color:#0b0f0a;font-weight:600;border-radius:.42em;padding:.16em .6em;line-height:1.35}
+.first{display:flex;align-items:center;gap:calc(1.6*var(--u))}.first .won{font-size:max(15px,calc(1.55*var(--u)))}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{white-space:nowrap;text-align:left;padding:.55em 1em .55em 0;border-bottom:1px solid var(--line);font-weight:400}tbody tr:last-child td{border:0}
+th{color:var(--soft);font-size:var(--c)}td b{font-weight:700}
+.mosaic{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:var(--g);align-items:start}.mosaic>div{display:grid;gap:calc(1.2*var(--u))}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(1.2*var(--u)) var(--g)}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4 .shot{aspect-ratio:var(--gr,1.5);--rad:calc(1.2*var(--u))}.grid4 figcaption{margin-top:calc(.55*var(--u));line-height:1.3}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 calc(2*var(--u));margin:0}
+dt,dd{margin:0;padding:.46em 0;border-top:1px solid var(--line)}dt{font-weight:600}dl>:nth-child(-n+2){border:0}
+.papers{list-style:none;margin:0;padding:0;columns:2;column-gap:calc(4*var(--u))}
+.papers li{break-inside:avoid;border-top:1px solid var(--line);padding:calc(.9*var(--u)) 0}.papers span{display:block;color:var(--soft);font-size:var(--c)}
+.papers a{text-decoration:none}.papers a:hover{color:var(--act)}
+button.go{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:500;letter-spacing:inherit;cursor:pointer}
+/* links: a chevron after the word, and round buttons on the first and last slide */
+.go{color:var(--act);text-decoration:none;white-space:nowrap;font-weight:500}.go::after{content:"\203A";margin-left:.22em;display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)}.go:hover::after{transform:translateX(.2em)}.go:hover{text-decoration:underline;text-underline-offset:.2em}
+.go+.go{margin-left:.9em}.links .go+.go{margin-left:0}
+.about{gap:calc(1.75*var(--u))}.about .side{align-items:start}.papers .corl{display:flex;align-items:center;gap:calc(1*var(--u));margin-top:calc(.35*var(--u))}.corl img{height:calc(2.4*var(--u));width:auto;flex:none}.row1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5em 2em}.row1 p{max-width:none}.posts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(1.5*var(--u))}.posts a{text-decoration:none;font-size:var(--c);line-height:1.32;color:var(--soft)}.posts img{display:block;width:100%;aspect-ratio:1.95;object-fit:cover;border-radius:calc(1.1*var(--u));box-shadow:0 calc(.5*var(--u)) calc(1.8*var(--u)) rgba(0,32,91,.17);transition:transform .6s cubic-bezier(.16,1,.3,1)}.posts a:hover img{transform:scale(1.03)}.posts span{display:block;margin-top:calc(.6*var(--u))}.posts b{display:block;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1.5em}
+.pill{display:inline-flex;align-items:center;min-height:max(44px,calc(3.4*var(--u)));padding:0 1.5em;border-radius:99px;background:var(--act);color:#fff;text-decoration:none;font-weight:600;transition:transform .35s cubic-bezier(.16,1,.3,1)}.pill:hover{transform:scale(1.04)}
+.open .pill{background:#fff;color:#00205b}
+/* 3D line drawings: .gl is the host, .over a slide whose drawing fills the screen behind the text */
+.gl{position:relative;aspect-ratio:var(--r,1.5)}
+.gl>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.gl>canvas.held{cursor:grabbing}
+.gl.flat::after{content:"This 3D view needs a browser with WebGL 2.";position:absolute;inset:auto 0 50%;text-align:center;color:var(--soft)}
+.over>.gl{position:absolute;inset:0;aspect-ratio:auto}
+.over>.in{position:relative;justify-content:flex-start;pointer-events:none}.over>.in a,.over>.in button{pointer-events:auto}
+.narrow>.in>*{max-width:calc(31*var(--u))}.narrow>.gl>canvas{mask-image:linear-gradient(90deg,transparent 14%,#000 46%);-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 46%)}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:var(--c);color:var(--soft);pointer-events:none}
+.ctl{position:absolute;inset:auto 0 calc(1*var(--u));z-index:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(.8*var(--u)) calc(2*var(--u));pointer-events:none}.ctl>*{pointer-events:auto}
+.over .ctl{inset-inline:max(16px,calc(50% - 44*var(--u)));bottom:calc(7*var(--u));justify-content:flex-start}
+.seg{display:flex;background:rgba(255,255,255,.55);border-radius:99px;padding:4px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.seg button{border:0;background:none;color:var(--ink);min-height:44px;padding:0 1.25em;border-radius:99px;font:500 var(--c) var(--font);cursor:pointer;transition:background .35s,box-shadow .35s,color .2s}
+.seg button:hover{color:var(--act)}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 8px rgba(0,32,91,.18);font-weight:600}
+.sl{display:flex;align-items:center;gap:.8em;font-size:var(--c);color:var(--soft)}
+input[type=range]{accent-color:var(--act);height:44px;margin:0;cursor:pointer}
+.say{position:absolute;inset:auto 0 calc(7*var(--u) + 58px);z-index:2;font-size:var(--c);color:var(--soft);pointer-events:none;font-variant-numeric:tabular-nums}
+.say b{display:block;font:700 calc(2.6*var(--u))/1.2 var(--font);letter-spacing:-.022em;color:var(--ink)}
+.over .say{inset-inline:max(16px,calc(50% - 44*var(--u)));text-align:left}
+[data-scene=spiral] .say{inset:auto max(16px,calc(50% - 44*var(--u))) calc(7*var(--u)) auto;text-align:right}[data-scene=cage] .say{inset:0 0 auto auto;max-width:11em;text-align:right}[data-scene=cage] .say b{font-size:calc(4.3*var(--u))}
+.time{flex-wrap:nowrap}.pp{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 10px rgba(0,32,91,.2);cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1)}.pp:hover{transform:scale(1.08)}.pp svg{width:22px;height:22px;display:block;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.strip{position:relative;flex:1;height:44px}.strip canvas{position:absolute;inset:15px 0;width:100%;height:14px;border-radius:99px}
+.strip input{position:absolute;inset:0;width:100%;appearance:none;background:none}
+.strip input::-webkit-slider-thumb{appearance:none;width:10px;height:34px;border-radius:9px;background:#fff;box-shadow:0 1px 8px rgba(0,32,91,.45)}
+.strip input::-moz-range-thumb{width:10px;height:34px;border:0;border-radius:9px;background:#fff;box-shadow:0 1px 8px rgba(0,32,91,.45)}
+.key4{display:grid;grid-template-columns:repeat(2,max-content);gap:.35em 1.6em;font-size:var(--c);color:var(--soft)}.key4 i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.5em;vertical-align:-.05em;background:var(--c1)}.key4 b{color:var(--ink)}
+.lab{display:grid;grid-template-columns:464fr 250fr 504fr;gap:var(--g);align-items:start}.lab>div{display:grid;gap:calc(.9*var(--u))}.paper{display:grid;grid-template-columns:minmax(0,1fr) calc(17.5*var(--u));gap:calc(2.2*var(--u));align-items:center}.bars.rate div{grid-template-columns:5.6em minmax(0,1fr) 1.4em}
+[style*="--cols"]{grid-template-columns:var(--cols)}
+.poster{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;border-radius:calc(1.6*var(--u));box-shadow:0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17)}.low{justify-content:space-between;align-items:flex-end}
+.work{display:grid;grid-template-columns:minmax(0,1fr) calc(46.6*var(--u));grid-template-rows:auto minmax(0,1fr);gap:calc(1.2*var(--u)) calc(1.6*var(--u))}.work .kit{grid-area:1/2/3/3}.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(.9*var(--u)) calc(1*var(--u))}.kit .wide{grid-column:1/3}.kit .shot,.kit .poster{--rad:calc(1.2*var(--u));border-radius:calc(1.2*var(--u))}.kit figcaption,.kit .cap{margin-top:calc(.4*var(--u));line-height:1.3;color:var(--ink);font-weight:600}.hub{display:flex;flex-direction:column;min-width:0}.hub .gl{flex:1;aspect-ratio:auto;min-height:0}.hub p{max-width:calc(44*var(--u));margin:0 auto;text-align:center;text-wrap:balance}.tag.call{color:var(--ink);font-weight:600}
+.stack{align-content:center}.stack button{display:block;border:0;background:none;color:inherit;font:600 calc(1.12em)/1.3 var(--font);letter-spacing:inherit;text-align:left;cursor:pointer;padding:0;color:var(--ink)}.stack .shot{cursor:pointer}.stack .shot{transition:box-shadow .5s}.stack figure:has([aria-pressed=true]) .shot{box-shadow:0 0 0 calc(.32*var(--u)) #fff,0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17)}
+dl.rows{font-size:max(15px,calc(1.45*var(--u)));line-height:1.34}.rows button{border:0;background:none;color:inherit;font:inherit;font-weight:600;letter-spacing:inherit;text-align:left;cursor:pointer;padding:.46em 0;margin:-.46em 0}
+.rows button:hover,.rows button[aria-pressed=true]{color:var(--act)}.rows button[aria-pressed=true]::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--act);margin-left:.5em;vertical-align:.14em}
+/* first slide, overview, last slide */
+.cover .in{align-items:center;text-align:center;gap:calc(1.3*var(--u));padding-top:calc(2.9*var(--u))}
+h1{font-size:calc(7.4*var(--u));line-height:.98;letter-spacing:-.038em}.cover p{font-size:calc(2.1*var(--u))}.cover .links{justify-content:center}
+.map{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:var(--g)}
+.map a{text-decoration:none;display:flex;flex-direction:column;background:var(--card);border-radius:calc(2*var(--u));padding:calc(.7*var(--u));font-size:var(--c);line-height:1.36;color:var(--soft);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s,background .3s}
+.map a:hover{transform:scale(1.018);background:rgba(255,255,255,.85);box-shadow:0 calc(1*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.16)}
+.map a:first-child{grid-row:1/3;font-size:var(--b)}.map a:first-child span{margin:auto 0;padding:calc(1*var(--u)) calc(1.4*var(--u))}.map a:first-child b{margin-bottom:.3em}.map figure{flex:none}.map a:first-child .shot{aspect-ratio:1.778}.map [data-v=cage_idea] video{transform:scale(1.95);transform-origin:97% 52%}
+.map .shot{aspect-ratio:2.05;border-radius:calc(1.4*var(--u));box-shadow:none}
+.map span{display:block;padding:calc(.8*var(--u)) calc(.7*var(--u)) calc(.4*var(--u))}
+.map b{display:block;font:700 calc(1.8*var(--u))/1.2 var(--font);letter-spacing:-.022em;color:var(--ink)}.map a:first-child b{font-size:calc(3.1*var(--u))}
+.end h2{font-size:calc(7.4*var(--u));letter-spacing:-.038em}.end .links{justify-content:center;gap:.8em 1.8em}
+/* the floating bar: goes away while nobody moves */
+nav{position:fixed;left:50%;bottom:max(12px,calc(1.5*var(--u)));transform:translateX(-50%);z-index:9;display:flex;align-items:center;height:50px;padding:0 5px;border-radius:99px;font-size:14px;letter-spacing:-.005em;color:#00205b;background:rgba(255,255,255,.62);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);box-shadow:0 6px 30px rgba(0,32,91,.16),inset 0 0 0 1px rgba(255,255,255,.5);transition:opacity .5s,transform .7s cubic-bezier(.16,1,.3,1),background .6s,color .6s}
+nav.dark{color:#fff;background:rgba(8,34,78,.46);box-shadow:0 6px 30px rgba(0,16,50,.25),inset 0 0 0 1px rgba(255,255,255,.16)}
+.idle nav:not(:hover,:focus-within){opacity:0;transform:translate(-50%,70px)}.idle.deck{cursor:none}
+nav a{position:relative;z-index:1;text-decoration:none;padding:0 14px;line-height:40px;flex:none;white-space:nowrap}
+body.ended nav{opacity:0!important;pointer-events:none}
+#here{position:absolute;left:0;top:5px;height:40px;width:0;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(0,32,91,.14);transition:transform .7s cubic-bezier(.16,1,.3,1),width .7s cubic-bezier(.16,1,.3,1),background .6s}nav.dark #here{background:rgba(255,255,255,.2)}
+#count{padding:0 6px 0 14px;font-variant-numeric:tabular-nums;min-width:5.4em;text-align:right}
+nav button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}nav button:hover{background:rgba(120,160,205,.28)}nav svg{width:20px;height:20px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;padding:0;background:#000;width:min(92vw,158svh);border-radius:calc(1.7*var(--u));overflow:hidden;opacity:0;transform:scale(.9);transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1),display .4s allow-discrete,overlay .4s allow-discrete}
+dialog[open]{opacity:1;transform:none}@starting-style{dialog[open]{opacity:0;transform:scale(.9)}}
+dialog::backdrop{background:rgba(3,20,52,.62);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+dialog video{display:block;width:100%;max-height:90svh}
+dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:rgba(255,255,255,.86);color:#00205b;font:600 16px var(--font);cursor:pointer}
+@media(max-width:900px),(max-height:480px){
+ :root{--u:10px;--t:36px;--b:17px;--c:15px;--g:18px;--rad:18px}
+ html{scroll-padding-top:52px;scroll-behavior:smooth}body{padding-top:0}
+ .in{width:auto;height:auto;padding:44px max(16px,4vw);gap:20px}
+ .slide.open{background:linear-gradient(170deg,var(--deep1),var(--deep3))}.slide.print{background:linear-gradient(174deg,var(--print1),var(--print3))}
+ th,td{padding-right:.6em}th:last-child,td:last-child{padding-right:0}td .won{padding:.1em .4em}
+ h1{font-size:52px}h3{font-size:22px}.cover p{font-size:19px}.cover .in{padding-top:92px}
+ .side,.side.flip,.side.stack,.title,.mosaic,.map,.lab,.paper{grid-template-columns:minmax(0,1fr);gap:22px}[style*="--cols"]:not(.grid4){grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}
+ .work{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:26px}.work .kit{grid-area:auto}.kit{gap:16px 14px}.hub .gl{flex:none;height:min(112vw,560px)}.low{align-items:flex-start}
+ .title,.text{gap:14px}.mid{text-align:left;align-items:stretch}.mid .title{justify-items:start}.mid figure.big{width:auto}
+ .map a:first-child{grid-row:auto}.map .shot,.map a:first-child .shot{aspect-ratio:1.78}.map b,.map a:first-child b{font-size:21px}.slide .steps{display:grid;gap:8px}.steps .card{display:flex;align-items:baseline;gap:12px;padding:9px 14px;border-radius:14px}.steps b{font-size:17px;margin:0;min-width:4.6em}.layers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .papers li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px}.papers .corl{margin:0;gap:8px}.cover .pill{margin-inline:18%}
+ .slide .facts{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:14px 12px}.facts .n{font-size:33px}.facts li{max-width:220px}
+ .bars i{height:14px}.papers{columns:1}.posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.end h2{font-size:52px}.end .links{justify-content:flex-start}figcaption .big{font-size:27px}
+ .full{min-height:86svh;display:flex;align-items:flex-end}.full.top{align-items:flex-start}.full h2{font-size:42px}.full .in{padding-bottom:44px}.pip{position:relative!important;right:auto;bottom:auto;width:auto}
+ .over{display:flex;flex-direction:column}.over>.in{order:-1;padding-bottom:0}.over>.gl{position:relative;inset:auto;height:min(78svh,540px)}.gl{min-height:min(70svh,430px);aspect-ratio:auto}
+ .over.cover>.gl{height:auto;min-height:0;aspect-ratio:1.25}.narrow>.in>*{max-width:none}.narrow>.gl>canvas{mask-image:none;-webkit-mask-image:none}
+ .seg{flex-wrap:wrap;justify-content:center;border-radius:26px}.over .ctl{justify-content:center;bottom:14px}.over .ctl.time{inset-inline:20px}.say b{font-size:24px}.over .say{bottom:74px}[data-scene=cage] .say b{font-size:38px}
+ nav{inset:0 0 auto;transform:none;border-radius:0;height:50px;overflow-x:auto;scrollbar-width:none;font-size:15px;box-shadow:0 1px 0 rgba(0,32,91,.1)}nav #count,nav button{display:none}.idle nav:not(:hover,:focus-within){opacity:1;transform:none}
+}
+@media(max-width:600px){
+ .slide .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map a:first-child{grid-column:1/-1}.map span,.map a:first-child span{font-size:14px;padding:9px 6px 5px}.slide .map b{font-size:16px;margin:0 0 .15em}.slide .map a:first-child b{font-size:21px}
+ .slide [data-v=nv_sim] .shot{aspect-ratio:2.05}.slide [data-v=nv_sim] video{object-position:0 50%}
+ .posts a:first-child{grid-column:1/-1}.slide .side>.grid4{grid-template-columns:minmax(0,1fr);gap:18px}
+ .cover .tag{display:none}
+ .row{flex-direction:column;gap:22px}.row figure,.row .fig{flex:none;width:100%}.slide .fig>.gl{height:auto;min-height:0;aspect-ratio:var(--r)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.lab [data-v=cid_push4]{width:64%}
+ dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dl>:nth-child(2){padding-top:0}
+}
+@media(max-height:480px) and (min-width:601px){
+ .slide .posts{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.slide .mosaic,.slide .mosaic[style]{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.slide .mosaic>figure{max-width:none}.slide .work{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.work h2{grid-column:1/-1}.slide .hub .gl{height:78svh}.slide .steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps .card{display:block}
+ .slide .lab{grid-template-columns:464fr 250fr 504fr;gap:14px}.lab figure{max-width:none!important}
+ .slide figure,.slide .fig{max-width:calc(74svh*var(--r,1.6))}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map figure{max-width:none}.map a:first-child{grid-column:1/-1;flex-direction:row;align-items:center}.map a:first-child figure{width:48%}
+ .side:not(.stack),.paper,[style*="--cols"]:not(.grid4){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}.lab [data-v=cid_push4]{width:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<main>
+
+<section class="slide cover over print" id="top" data-nav><div class="gl" data-scene="lineup"></div><div class="in">
+ <h1>Gaotian (Vector) Wang</h1>
+ <p class="soft">Robotics PhD candidate at Rice University</p>
+ <div class="links"><a class="pill" href="mailto:gwang@rice.edu">gwang@rice.edu</a><a class="go" href="https://vector-wangel.github.io/Gaotian_Wang_CV.pdf">CV</a><a class="go" href="https://github.com/Vector-Wangel">GitHub</a><a class="go" href="https://www.linkedin.com/in/gaotian-wang/">LinkedIn</a></div>
+</div></section>
+
+<section class="slide"><div class="in about">
+ <div class="text"><h2>About me.</h2>
+  <div class="row1"><p class="soft">PhD in Computer Science at Rice, advised by Kaiyu Hang.</p><div class="links"><a class="go" href="https://x.com/VectorWang2">X @VectorWang2</a><a class="go" href="https://github.com/Vector-Wangel">GitHub</a><a class="go" href="https://scholar.google.com/citations?user=RuGkkZ8AAAAJ&hl=en">Scholar</a><a class="go" href="https://www.linkedin.com/in/gaotian-wang/">LinkedIn</a></div></div></div>
+ <div class="side">
+  <ul class="papers" style="columns:1">
+   <li>NVIDIA Seattle Robotics Lab<span>Research intern, May&#8211;Aug 2026. An agentic harness for code-as-policy skills on Jetson Thor.</span></li>
+   <li>XLeRobot, owner and core developer<span>$660 open-source home robot, 6k+ GitHub stars</span></li>
+   <li>Workshop on Agentic Robotics<span class="corl">Co-organizer, CoRL 2026<img src="media/corl2026.png" alt=""></span></li>
+  </ul>
+  <ul class="papers">
+  <li><a href="https://arxiv.org/abs/2410.16481">Caging in Time: robust manipulation under uncertainties</a><span>First author, IJRR 2025</span></li>
+  <li><a href="https://arxiv.org/abs/2603.18336">ManiDreams: a library for robust object manipulation</a><span>First author, IROS 2026</span></li>
+  <li><a href="https://arxiv.org/abs/2606.17385">EgoInfinity: a web-scale 4D hand-object data engine</a><span>First author, arXiv 2026</span></li>
+  <li><a href="https://arxiv.org/abs/2605.09789">Zero-shot sim-to-real: reactive catching</a><span>Second author, RSS 2026</span></li>
+ </ul>
+ </div>
+ <div class="posts">
+  <a href="https://x.com/VectorWang2/status/2109844687720697994"><img src="media/x_taku.jpg" alt=""><span>Laundry task in web MuJoCo<b>732 likes on X</b></span></a>
+  <a href="https://x.com/VectorWang2/status/2031493906873901355"><img src="media/x_stereo.jpg" alt=""><span>Zero-shot pose, $30 camera<b>404 likes on X</b></span></a>
+  <a href="https://x.com/VectorWang2/status/1917178007749529933"><img src="media/x_xle.jpg" alt=""><span>Introducing XLeRobot<b>396 likes on X</b></span></a>
+  <a href="https://x.com/VectorWang2/status/1954580221308350879"><img src="media/x_wrap.jpg" alt=""><span>XLeRobot 0.3.0 wrap-up<b>390 likes on X</b></span></a>
+  <a href="https://x.com/VectorWang2/status/2067757349415342145"><img src="media/x_ego.jpg" alt=""><span>Introducing EgoInfinity<b>358 likes on X</b></span></a>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <h2>What I built during my PhD.</h2>
+ <div class="map">
+  <a href="#agents"><figure data-v="hero" data-r="1.778" ></figure><span><b>Agents that run robots</b>One system for several robots, a wet lab, and a real humanoid that fetched a lemon.</span></a>
+  <a href="#simulation"><figure data-v="g2_cart" data-r="1.778" style="--pos:50% 30%"></figure><span><b>Simulation</b>Digital twins, and physics in the browser</span></a>
+  <a href="#uncertainty"><figure data-v="cage_idea" data-r="1.778" style="--pos:100% 60%"></figure><span><b>Manipulation under uncertainty</b>Caging in Time, IJRR 2025</span></a>
+  <a href="#data"><figure data-v="ego_wall" data-r="1.778"></figure><span><b>Data engines</b>1st of 58 teams, Video-to-Data Challenge</span></a>
+  <a href="#xlerobot"><figure data-v="xle_ice" data-r="1.778" style="--pos:50% 60%"></figure><span><b>XLeRobot</b>A $660 home robot, 6k GitHub stars</span></a>
+ </div>
+</div></section>
+
+<section class="slide open" id="agents" data-nav><div class="in mid">
+ <div class="title"><h2 style="font-size:calc(5.8*var(--u))">Agents that run robots.</h2>
+ <p class="soft" style="max-width:calc(66*var(--u))">A real AgiBot G2 opens a cabinet and takes out a lemon. A language model picks every motion and repairs what broke. <button type="button" class="go" data-film="film_lemon">Full film, 2:50</button></p></div>
+ <figure class="big" data-v="hero" data-r="1.778"></figure>
+</div></section>
+
+<section class="slide"><div class="in side">
+ <div class="text"><h2>It dropped the lemon. <em>Then picked it off the floor.</em></h2>
+ 
+ <p class="soft">No demonstrations and no task-specific training.</p>
+ <ul class="facts"><li><span class="n">189</span>commands chosen</li><li><span class="n">57</span>pictures looked at</li></ul></div>
+ <figure data-v="lemon_floor" data-r="1.778">Real robot, with its cameras, depth and joints</figure>
+</div></section>
+
+<section class="slide over narrow print"><div class="gl" data-scene="lemon"></div><div class="in">
+ <h2>The whole run. <em>30 minutes 48 seconds.</em></h2>
+ <p class="soft">The robot's recorded joints, replayed. Drag to look around, or drag the bar.</p>
+ <div class="key4"><span style="--c1:#dcebf9"><i></i>Thinking <b>15:05</b></span><span style="--c1:#2f70b2"><i></i>Planning <b>6:43</b></span><span style="--c1:#00205b"><i></i>Moving <b>6:30</b></span><span style="--c1:#f3cb63"><i></i>Offline tests <b>2:30</b></span></div>
+</div></section>
+
+<section class="slide full"><div class="bleed" data-v="nv_lab"></div><div class="in">
+ <h2>Autonomous. In one take.</h2>
+ <p>When the can ends up on the floor, the mobile arm finds it and puts it back.</p>
+ <p class="soft small">Research intern, NVIDIA Seattle Robotics Lab, 2026. Real robots, 20× speed.</p>
+</div></section>
+
+<section class="slide over narrow print"><div class="gl" data-scene="reset"></div><div class="in" style="justify-content:center">
+ <h2>Robot collaboration. <em>G1 and XLeKiwi.</em></h2>
+ 
+ <p>I built XLeKiwi by hand from an IKEA cart, two hub motors and a Panthera arm. <a class="go" href="https://github.com/Vector-Wangel/Zima">Code</a></p>
+ <p class="soft small">Animated for this page on the robots' own models.</p>
+</div></section>
+
+<section class="slide"><div class="in side">
+ <div class="text"><h2>One agent system. <em>Several robots.</em></h2>
+ <div class="layers">
+  <div><b>Agents</b>Frontend, orchestrator, developer, monitor</div>
+  <div><b>Skills and memory</b>Plans are graphs of skills</div>
+  <div><b>Services</b>Navigation, perception, manipulation</div>
+  <div><b>Robots</b>Several at once, real and simulated</div>
+ </div>
+ <p class="soft">It recovers when a step fails, and runs end to end on Jetson Thor.</p></div>
+ <figure data-v="nv_reset" data-r="1.4286">Two robots reset the scene by themselves, 16× speed</figure>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>What the robot sees while it works.</h2><p class="soft">Real robot, autonomous, 20× speed.</p></div>
+ <figure data-v="nv_nav" data-r="2.347"></figure>
+</div></section>
+
+<section class="slide full top short"><div class="bleed" data-v="nv_fridge"></div><div class="in">
+ <h2>A drink from a real fridge.</h2>
+ <p>One whole-body controller moves arm and base.</p>
+ <p class="soft small">Real robot, 6× speed</p>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>Skills improve in a loop <em>that the agent runs.</em></h2></div>
+ <figure data-v="nv_sim" data-r="6.024">The same kitchen in simulation</figure>
+ <ol class="steps">
+  <li class="card"><b>Propose</b>Write or edit a skill</li>
+  <li class="card"><b>Roll out</b>Many episodes in parallel</li>
+  <li class="card"><b>Score</b>Pass or fail, and why</li>
+  <li class="card"><b>Read</b>The whole batch at once</li>
+  <li class="card"><b>Commit</b>One edit, one version</li>
+ </ol>
+</div></section>
+
+<section class="slide"><div class="in side">
+ <div class="text"><h2>One sentence in. <em>A wet-lab protocol out.</em></h2>
+ 
+ <p>The agent plans the protocol, then trains the skills it needs.</p>
+ <p class="soft">Physics simulation. <button type="button" class="go" data-film="film_wetlab">Full film, 2:34</button></p></div>
+ <figure data-v="wet_lab" data-r="1.778"></figure>
+</div></section>
+
+<section class="slide"><div class="in side" style="--cols:calc(21*var(--u)) minmax(0,1fr)">
+ <div class="text"><h2>Perception with DRIS.</h2>
+ <p>Each object gets a 6&#8209;DoF pose.</p>
+ <p>Then it becomes 32 possible instances: a domain&#8209;randomized instance set, or DRIS.</p>
+ <p class="soft">Poses here are simulated.</p></div>
+ <figure data-v="wet_see" data-r="1.869"></figure>
+</div></section>
+
+<section class="slide"><div class="in side" style="--cols:calc(21*var(--u)) minmax(0,1fr)">
+ <div class="text"><h2>Rehearse, <em>then act.</em></h2>
+ <p>One pick at three speeds, simulated on all 32 instances. Successes:</p>
+ <div class="bars rate"><div>1.5&#215; speed<i style="width:21.9%"></i><b>7</b></div><div>1.25&#215; speed<i style="width:50%"></i><b>16</b></div><div>As trained<i style="width:65.6%"></i><b>21</b></div></div>
+ <p>It runs the best one, then checks the result.</p>
+ <p class="soft">The ManiDreams method, in simulation.</p></div>
+ <figure data-v="wet_dris" data-r="1.869"></figure>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>24 hand skills. <em>Each with its own RL policy.</em></h2></div>
+ <div class="mosaic">
+  <figure data-v="wet_hands" data-r="1.778">Five contact-rich skills, four cameras each. Simulation.</figure>
+  <div>
+   <figure data-v="wet_door" data-r="1.778">Pulling the incubator open</figure>
+   <p class="small soft">Rollouts that finish the whole protocol, out of 32 (22-skill version):</p>
+   <div class="bars"><div>First run<i style="width:34.4%"></i><b>11</b></div><div>Second<i style="width:59.4%"></i><b>19</b></div><div>Third<i style="width:71.9%"></i><b>23</b></div><div>Fourth<i style="width:81.3%"></i><b>26</b></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide over narrow print"><div class="gl" data-scene="towel"></div><div class="in" style="justify-content:center">
+ <h2>Dyna's Taku. <em>Rebuilt in a browser tab.</em></h2>
+ <p>From public material to a working simulation, mostly built by agents.</p>
+ <p class="soft small">Personal project with DYNA Robotics' permission, not an official product.</p>
+ <p><a class="go" href="https://huggingface.co/spaces/VectorW/dyna-taku-parody">Open the demo</a></p>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2 class="br">Real teleoperation data in. <em>A live controller out.</em></h2></div>
+ <div class="side flip stack">
+  <div class="row"><figure data-v="taku_dryer" data-r="1.421">Unloading the dryer, replayed from Dyna's teleoperation log</figure><figure data-v="taku_wbc" data-r="1.421">RL whole-body controller, running live</figure></div>
+  <ul class="facts"><li><span class="n">4,096</span>parallel environments, PPO</li><li><span class="n">3.3 h</span>of training on one GPU</li><li><span class="n">16 mm</span>hand error on a held-out command, in simulation</li></ul>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <h2>Towels in the laundry. <em>Beds in the hotel.</em></h2>
+ <div class="row">
+  <figure data-v="taku_fold" data-r="1.778">Folding a towel. Cloth simulated with Newton.</figure>
+  <figure data-v="taku_hotel" data-r="1.778">Making a hotel bed, both sides</figure>
+ </div>
+</div></section>
+
+<section class="slide full top" id="simulation" data-nav><div class="bleed" data-v="g2_cart"></div><div class="in">
+ <h2>Simulation that matches the robot.</h2>
+ <p>A twin of our lab that speaks the G2's own software interface.</p>
+ <p class="soft small">Simulation. In progress: the G2 assembles an IKEA cart.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>New tasks go into the twin first.</h2><p class="soft">All three clips are simulation.</p></div>
+ <div class="mosaic" style="--cols:minmax(0,2.36fr) minmax(0,1fr)">
+  <figure data-v="g2_charge" data-r="1.778">The G2 plugs in its own charging cable</figure>
+  <div><figure data-v="g2_tidy" data-r="1.778">Three chores in one run, 8× speed</figure>
+  <figure data-v="ora_tower" data-r="1.778">Amazon FAR's Ora stacks blocks</figure></div>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in side" style="--cols:calc(18.5*var(--u)) minmax(0,1fr)">
+ <div class="text"><h2>Open simulation tools.</h2>
+ <p class="soft">XLeRobot Sim is built on MuJoCo&#8209;GS&#8209;Web, which runs on any device, phones included.</p></div>
+ <div class="grid4" style="--cols:repeat(2,minmax(0,1fr));--gr:1.778">
+  <figure data-v="xsim" data-r="1.778">XLeRobot Sim: 21 household tasks, 9&#215;&nbsp;speed. <a class="go" href="https://huggingface.co/spaces/VectorW/xlerobot-sim">Open it</a></figure>
+  <figure data-v="mjgs" data-r="1.778">MuJoCo&#8209;GS&#8209;Web: physics and Gaussian splats. <a class="go" href="https://vector-wangel.github.io/MuJoCo-GS-Web/">Open it</a></figure>
+  <figure data-v="ffs_push" data-r="1.778">Live physics prediction from a stereo camera. <a class="go" href="https://github.com/Vector-Wangel/Fast-FoundationStereoPhysics">Code</a></figure>
+  <figure data-v="spirob" data-r="1.778">My web simulator for Zhanchi Wang&#8217;s Open Spiral Robots. <a class="go" href="https://vector-wangel.github.io/Open-Spiral-Robots/">Open it</a></figure>
+ </div>
+</div></section>
+
+<section class="slide over narrow print"><div class="gl" data-scene="spiral"></div><div class="in" style="justify-content:center">
+ <h2>A soft arm in simulation. <em>Whip and grasp.</em></h2>
+ <p>Three cables drive it. It swings to the handle and winds round it.</p>
+ <p class="soft small">MuJoCo simulation. It follows a grasp that Zhanchi Wang and co-authors showed on the real robot. <a class="go" href="https://www.youtube.com/watch?v=2GFyFmMm9-A">Their video</a></p>
+</div></section>
+
+<section class="slide print" id="uncertainty" data-nav><div class="in side">
+ <div class="text"><h2>Manipulation under uncertainty.</h2>
+ 
+ <p>Seven robots form a cage around every place the object could be. Only one is needed at any moment, so one robot that changes sides in time forms the same cage.</p>
+ <p class="soft small">Caging in Time, first author, IJRR 2025. <a class="go" href="https://arxiv.org/abs/2410.16481">Paper</a></p>
+ <p class="soft small">Simulated live on this page to show the idea.</p></div>
+ <div class="gl" data-scene="cage" style="--r:1.36"></div>
+</div></section>
+
+<section class="slide print"><div class="in">
+ <h2>Uncertainty as a set: PSS and DRIS.</h2>
+ <div class="row sets">
+  <div class="fig" style="--r:1.6"><div class="gl" data-scene="pss"></div><p class="cap"><b>Potential State Set (PSS)</b>All states the object could be in at one moment. The robot keeps all of them inside the cage.</p></div>
+  <div class="fig" style="--r:1.6"><div class="gl" data-scene="dris"></div><p class="cap"><b>Domain-Randomized Instance Set (DRIS)</b>Many copies of the object with different physics, all moved by the same action. The robot looks for an action that works for the whole set.</p></div>
+ </div>
+ <p class="soft small">Both drawings are simulations.</p>
+</div></section>
+
+<section class="slide"><div class="in side">
+ <div class="text"><h2>Pushing without looking.</h2>
+ <p>Neither robot gets any feedback.</p></div>
+ <figure data-v="cage_fig8" data-r="1.778">Top, Caging in Time. Bottom, plain open loop. Real robot.</figure>
+</div></section>
+
+<section class="slide"><div class="in" style="gap:calc(1.5*var(--u))">
+ <h2>It survives throws, swaps and balancing.</h2>
+ <div class="row">
+  <figure data-v="cage_toss" data-r="1.9">Catching a ball tossed by hand, slowed 8×</figure>
+  <figure data-v="cage_slope" data-r="1.9">Catching a ball off a ramp, slowed 8×</figure>
+ </div>
+ <div class="row">
+  <figure data-v="cage_swap" data-r="2.404">Unknown objects swapped in on the way</figure>
+  <figure data-v="cage_balance" data-r="2.403">Balancing a tennis ball along RICE</figure>
+  <figure data-v="cage_pear" data-r="2.408">The same path with a pear</figure>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <h2>Caging in Dreams. <em>One method, four tasks.</em></h2>
+ <div class="lab">
+  <div><figure data-v="cid_toss" data-r="1.63">Two arms pass a ball. Pauses cut.</figure>
+  <figure data-v="cid_ball4" data-r="2.773">Balancing a ball along R, I, C and E</figure></div>
+  <figure data-v="cid_push4" data-r=".496">Pushing, 9 runs overlaid</figure>
+  <figure data-v="cid_rice" data-r="1">R, I, C and E in two chains. Trials overlaid.</figure>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>ManiDreams makes the method a library.</h2><p class="soft">Open source. First author, IROS 2026. <a class="go" href="https://rice-robotpi-lab.github.io/ManiDreams/">Project</a> <a class="go" href="https://github.com/Rice-RobotPI-Lab/ManiDreams">Code</a></p></div>
+ <div class="row">
+  <figure data-v="mani_pick" data-r="2.000">Digging a target out of clutter. Left, what the model imagines.</figure>
+  <figure data-v="mani_plan" data-r="1.992">Plan in the learned model, execute in the simulator.</figure>
+ </div>
+</div></section>
+
+<section class="slide print"><div class="in">
+ <div class="title"><h2>Too flat to grasp? <em>Push it to the wall.</em></h2><p class="soft">The wall holds the thin box still while one finger slides underneath.</p></div>
+ <div class="row">
+  <figure data-v="mani_scoop" data-r="1.774">Real Franka arm with fin-ray fingers</figure>
+  <div class="fig" style="--r:1.774"><div class="gl" data-scene="scoop"></div><p class="cap">The same moment, simulated</p></div>
+ </div>
+</div></section>
+
+<section class="slide over narrow print"><div class="gl" data-scene="dris"></div><div class="in" style="justify-content:center">
+ <h2 style="max-width:calc(70*var(--u))">Catching. <em>Straight from simulation.</em></h2>
+ <p style="max-width:calc(43*var(--u))">The policy trains on a DRIS: many balls with different physics. No real&#8209;world tuning.</p>
+ <figure data-v="catch_one" data-r="1.581" style="max-width:calc(42*var(--u))">Real arm with the learned policy</figure>
+ <p class="soft small" style="max-width:calc(44*var(--u))">Second author, RSS 2026. <a class="go" href="https://arxiv.org/abs/2605.09789">Paper</a>&emsp;The drawing is a simulation.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+ <h2>Earlier work.</h2>
+ <div class="grid4 three" style="--gr:1.778">
+  <figure data-v="early_uno" data-r="1.778">UNO Push: precise pushing. First author, IROS 2024.</figure>
+  <figure data-v="early_coll" data-r="1.778">Grasping occluded objects by collision, 5×&nbsp;speed. Second author, RA-L 2025.</figure>
+  <figure data-v="early_sort" data-r="1.778">Object rearrangement, sped up. Second author, T&#8209;RO 2025.</figure>
+  <figure data-v="early_seg" data-r="1.778">Segmenting unseen objects by touch. Co&#8209;author, ICRA 2024 and IROS 2025.</figure>
+  <figure data-v="early_puj" data-r="1.778">Soft arm dynamics. Second author, ROBIO 2023.</figure>
+  <figure data-v="soft" data-r="1.772">Soft arm control. Second author, ICRA 2024.</figure>
+ </div>
+</div></section>
+
+<section class="slide full wall" id="data" data-nav><div class="bleed" data-v="ego_wall"></div><div class="in">
+ <h2>Data from human video.</h2>
+ <p>EgoInfinity lifts web videos into metric 4D hand and object motion, then retargets it to any robot.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>Web motion holds up on real robots.</h2><p class="soft">EgoInfinity, first author, arXiv 2026. No wearables, motion capture or manual labels. <a class="go" href="https://rice-robotpi-lab.github.io/EgoInfinity/">Project</a></p></div>
+ <div class="row">
+  <figure data-v="ego_replay" data-r="2.2"><b class="big">47 of 50</b> replays succeed. Real Franka arms, 2× speed.</figure>
+  <figure data-v="ego_grasp" data-r="2.2"><b class="big">25 of 30</b> grasps succeed, zero-shot on a real LEAP hand.</figure>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>RoboTok searches the web by motion, <em>not words.</em></h2><p class="soft">Co-author, ICLR 2027. <a class="go" href="https://rice-robotpi-lab.github.io/RoboTok/">Project</a></p></div>
+ <div class="side flip stack">
+  <div class="row"><figure data-v="robotok_find" data-r="1.595">Queries and their nearest neighbors in hand-motion space</figure><figure data-v="robotok_real" data-r="1.595">Turning bottle caps on the real hand</figure></div>
+  <ul class="facts"><li><span class="n">+42.2</span>points of real-world success over the best baseline, on average</li></ul>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in side">
+ <div class="text"><div class="nv"><svg viewBox="0 0 164 30" role="img" aria-label="NVIDIA"><path d="M160.352 24.069v-.449h.288c.157 0 .371.012.371.204 0 .208-.11.245-.296.245h-.363m0 .315h.192l.447.784h.49l-.494-.816c.255-.019.465-.14.465-.484 0-.427-.295-.565-.793-.565h-.721v1.865h.414v-.784m2.098-.146c0-1.095-.851-1.73-1.8-1.73-.955 0-1.805.635-1.805 1.73s.85 1.733 1.805 1.733c.948 0 1.8-.638 1.8-1.733m-.52 0c0 .798-.587 1.334-1.28 1.334v-.006c-.713.006-1.289-.53-1.289-1.328 0-.797.577-1.331 1.289-1.331.694 0 1.28.534 1.28 1.331"/><path d="M96.374 5.707l.002 19.66h5.552V5.707h-5.554zm-43.677-.026v19.686H58.3V10.086l4.37.014c1.437 0 2.43.345 3.123 1.084.879.936 1.237 2.444 1.237 5.205v8.978h5.427V14.49c0-7.763-4.948-8.81-9.789-8.81h-9.97zm52.617.027v19.659h9.006c4.798 0 6.364-.798 8.057-2.587 1.198-1.256 1.971-4.014 1.971-7.027 0-2.763-.655-5.228-1.797-6.763-2.057-2.745-5.02-3.282-9.445-3.282h-7.792zm5.508 4.28h2.387c3.463 0 5.703 1.556 5.703 5.591 0 4.037-2.24 5.592-5.703 5.592h-2.387V9.989zm-22.453-4.28l-4.634 15.58-4.44-15.579-5.993-.001 6.34 19.659h8.003l6.391-19.659H88.37zm38.563 19.659h5.553V5.709l-5.555-.001.002 19.659zm15.564-19.652l-7.753 19.645h5.475l1.227-3.472h9.175l1.161 3.472h5.944l-7.812-19.646-7.417.001zM146.1 9.3l3.364 9.204h-6.833l3.47-9.204z"/><path fill="#76b900" d="M16.889 8.985V6.28c.262-.02.528-.033.798-.042 7.4-.232 12.255 6.359 12.255 6.359s-5.244 7.282-10.866 7.282a6.82 6.82 0 01-2.187-.35v-8.204c2.88.348 3.46 1.62 5.192 4.508l3.852-3.248s-2.812-3.688-7.552-3.688c-.515 0-1.008.036-1.492.088zm0-8.938V4.09c.265-.021.531-.038.798-.048 10.29-.346 16.995 8.44 16.995 8.44s-7.7 9.364-15.723 9.364c-.735 0-1.424-.068-2.07-.183v2.498c.553.07 1.126.112 1.724.112 7.465 0 12.864-3.812 18.092-8.325.867.694 4.416 2.383 5.145 3.123-4.971 4.16-16.555 7.515-23.123 7.515a18.89 18.89 0 01-1.838-.096V30h28.375V.047H16.89zm0 19.482v2.133c-6.905-1.23-8.822-8.408-8.822-8.408s3.316-3.674 8.822-4.269v2.34l-.011-.001c-2.89-.347-5.147 2.353-5.147 2.353s1.265 4.544 5.158 5.852zM4.625 12.943s4.092-6.04 12.264-6.663V4.088C7.838 4.815 0 12.48 0 12.48s4.439 12.833 16.889 14.008V24.16C7.753 23.011 4.625 12.943 4.625 12.943z"/></svg><span>V2D Challenge</span></div>
+ <div class="first"><h2 style="font-size:calc(9.5*var(--u))">1st</h2><b class="won">Track 1 winner</b></div>
+ <h3>of 58 teams, Video‑to‑Data Challenge, CoRL 2026</h3>
+ <p>One ordinary video in. The person's body and the object's pose in every frame out, in meters.</p>
+ <p class="soft">No depth, calibration or object model.<br><button type="button" class="go" data-film="film_v2d">Full film, 3:04</button> <a class="go" href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/#winners">Winners page</a></p></div>
+ <figure data-v="v2d_compare" data-r="1.778">Our result, then next to the baseline, CARI4D</figure>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="title"><h2>Top three on all five metrics.</h2><p class="soft">Added to the baseline: a temporal corrector, object depth from contact, and a step that joins the two.</p></div>
+ <div class="row" style="align-items:center;gap:calc(3*var(--u))">
+  <figure data-v="v2d_wall" data-r="1.778">The 30 input videos</figure>
+  <div style="flex:1.7"><div class="card"><table style="font-size:max(15px,calc(1.5*var(--u)))"><thead><tr><th>Metric</th><th>Ours</th><th>Baseline</th><th>Place</th></tr></thead><tbody>
+  <tr><td>Object error</td><td><b>15.48 cm</b></td><td>23.16 cm</td><td><b class="won">1st</b></td></tr>
+  <tr><td>Human error</td><td><b>11.87 cm</b></td><td>15.58 cm</td><td>2nd</td></tr>
+  <tr><td>Human jitter</td><td><b>0.134</b></td><td>1.974</td><td>3rd</td></tr>
+  <tr><td>Object jitter</td><td><b>0.068</b></td><td>0.726</td><td>3rd</td></tr>
+  <tr><td>Interpenetration</td><td><b>0.000</b></td><td>0.004</td><td><b class="won">1st, tied</b></td></tr></tbody></table></div>
+  <p class="soft small" style="margin-top:1em">Teams are ranked by the sum of the five places: ours is 10, the next best 14.</p></div>
+ </div>
+</div></section>
+
+<section class="slide print" id="xlerobot" data-nav><div class="in">
+ <h2>XLeRobot. An open home robot.</h2>
+ <div class="row pair">
+  <div class="fig" style="--r:1.513"><img class="poster" src="media/xle_poster.jpg" alt="XLeRobot poster: photos of the robot, $660 and four hours of assembly"><p class="cap"><a class="go" href="https://github.com/Vector-Wangel/XLeRobot">Code</a> <a class="go" href="https://xlerobot.readthedocs.io/en/latest/">Docs</a></p></div>
+  <div class="fig" style="--r:1.513"><div class="gl" data-scene="cat"></div><p class="cap">Move the pointer, or touch, to play with the cat</p></div>
+ </div>
+ <div class="row pair low"><ul class="facts"><li><span class="n">6.0k</span>GitHub stars</li><li><span class="n">27</span>contributors</li><li><span class="n">34</span>community projects</li><li><span class="n">10</span>papers using it</li></ul><p class="soft small">Stars as of December 2026, the rest October 2026.</p></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <h2>Chores in a real home.</h2>
+ <div class="grid4">
+  <figure data-v="xle_fridge" data-r="1.330">A drink from the fridge, RL policy</figure>
+  <figure data-v="xle_ice" data-r="1.330">Ice from the dispenser, RL policy</figure>
+  <figure data-v="xle_drawer" data-r="1.333">Out of a drawer, by Joy&#8209;Con</figure>
+  <figure data-v="xle_wipe" data-r="1.333">Wiping the table, by Joy&#8209;Con</figure>
+  <figure data-v="xle_plants" data-r="1.333">Watering plants, by Joy&#8209;Con</figure>
+  <figure data-v="xle_laundry" data-r="1.333">Laundry, over the internet</figure>
+  <figure data-v="xle_sweep" data-r="1.333">Sweeping, over the internet</figure>
+  <figure data-v="xle_cats" data-r="1.333">Entertaining the cats, from my office</figure>
+ </div>
+</div></section>
+
+<section class="slide print"><div class="in">
+ <div class="work">
+  <h2>Full-stack developer.</h2>
+  <div class="hub"><div class="gl" data-scene="parts"></div></div>
+  <div class="kit">
+   <div class="wide"><img class="poster" src="media/xle_kit.jpg" alt="3D-printed parts of XLeRobot laid out, and its wiring diagram" style="--r:3.6"><p class="cap">Mechanics and electronics</p></div>
+   <figure data-v="stack_mw" data-r="1.78">Teleoperation</figure>
+   <figure data-v="stack_rl" data-r="1.78">RL, sim to real</figure>
+   <figure data-v="stack_learn" data-r="1.78">VLA, π0.5</figure>
+   <figure data-v="stack_four" data-r="1.78">Community</figure>
+  </div>
+ </div>
+</div></section>
+<section class="slide open end" id="end" data-nav><div class="in mid">
+ <h2>Thanks for watching.</h2>
+ <div class="links"><a class="pill" href="mailto:gwang@rice.edu">gwang@rice.edu</a><a class="go" href="https://x.com/VectorWang2">X @VectorWang2</a></div>
+</div></section>
+</main>
+
+<nav aria-label="Slides"><span id="here"></span>
+<a href="#top">Gaotian Wang</a><a href="#agents">Agents</a><a href="#simulation">Simulation</a><a href="#uncertainty">Uncertainty</a><a href="#data">Data</a><a href="#xlerobot">XLeRobot</a>
+<span id="count"></span>
+<button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<dialog id="film" aria-label="Film"><video controls playsinline></video><button type="button">Close</button></dialog>
+
+<script src="3d/scenes.js" defer></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wide = matchMedia('(min-width:901px) and (min-height:481px)');
+const slides = $$('.slide'), nav = $('nav'), film = $('#film'), player = film.querySelector('video');
+
+// ---- media: data-v names a clip in media/ (name.mp4, poster name.jpg); data-film a full film ----
+// Some viewers (VS Code's built-in browser) cannot stream a local video and call it a format error.
+// There a clip is read into memory whole and played from that; after the first one all others follow.
+const files = new Map(); let whole = false;
+const read = url => { if (!files.has(url)) files.set(url, fetch(url).then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => { whole = true; return URL.createObjectURL(b); })); return files.get(url); };
+// phones load the small copies in media/m/ (tools/phone_media.py); a missing one falls back to the full clip
+const file = name => `media/${wide.matches ? '' : 'm/'}${name}.mp4`, big = url => url.replace('/m/', '/');
+const viaMemory = v => { if (v.mem || !v.url) return; const url = v.url; v.mem = true; read(url).then(u => { if (v.url !== url) return; v.src = u; if (v === player || v.seen && !v.held) v.play().catch(() => {}); }).catch(() => { if (v.url === url && url.includes('/m/')) { load(v, big(url)); if (v.seen) v.play().catch(() => {}); } }); };
+const load = (v, url) => { v.url = url; v.mem = false; v.onerror = () => { if (v.error) viaMemory(v); }; if (whole) { v.removeAttribute('src'); viaMemory(v); } else v.src = url; };
+const start = v => { v.late = 0; if (!v.seen || v.held) return; if (whole) viaMemory(v); v.play().catch(() => {}); };
+const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.seen = e.isIntersecting; clearTimeout(v.late); v.late = 0; if (!v.seen) { v.pause(); return; } wide.matches && !v.first && v.closest('.slide').querySelectorAll('video').length > 1 ? v.late = setTimeout(start, 500, v) : start(v); }));   // several clips start only once the slide has arrived
+setInterval(() => { if (!document.hidden) for (const v of $$('.slide video')) if (v.seen && v.paused && !v.held && !v.late && !v.controls) start(v); }, 600);   // a clip that is in view never stands still
+const clip = (host, name) => {
+  const v = document.createElement('video');
+  Object.assign(v, {poster: `media/${name}.jpg`, muted: true, loop: true, playsInline: true, preload: 'none', controls: calm && !host.closest('a')}); load(v, file(name));
+  near.observe(v); return v;
+};
+const watch = (b, name) => b.onclick = () => { load(player, file(name)); film.showModal(); player.play().catch(() => {}); };
+for (const f of $$('figure')) {
+  const cap = document.createElement('figcaption'), shot = document.createElement('div');
+  cap.append(...f.childNodes); shot.className = 'shot'; shot.dataset.clip = f.dataset.v; if (f.dataset.r) f.style.setProperty('--r', f.dataset.r);
+  const v = clip(f, f.dataset.v); v.setAttribute('aria-label', cap.textContent.trim() || f.closest('section').querySelector('h1,h2').textContent); shot.append(v);
+  f.append(shot); if (cap.textContent.trim()) f.append(cap);
+}
+for (const b of $$('.bleed')) { b.dataset.clip = b.dataset.v; const v = clip(b, b.dataset.v); v.setAttribute('aria-label', b.closest('section').querySelector('h2').textContent); b.append(v); }
+for (const b of $$('button[data-film]')) watch(b, b.dataset.film);
+film.querySelector('button').onclick = () => film.close();
+film.onclick = e => { if (e.target === film) film.close(); };
+film.onclose = () => { if (film.open) return; player.pause(); player.url = ''; player.removeAttribute('src'); player.load(); };
+
+// ---- what moves on each slide: headline words, then the blocks below, in reading order ----
+const split = el => { for (const n of [...el.childNodes]) { if (n.nodeType === 1) { split(n); continue; } const f = document.createDocumentFragment(); for (const w of n.data.split(/(\s+)/)) { if (!w) continue; if (/^\s+$/.test(w)) { f.append(' '); continue; } const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } n.replaceWith(f); } };
+const BOX = '.first,.side,.text,.title,.row,.mosaic,.mosaic>div,.lab,.lab>div,.paper,.grid4,.map,.facts,.steps,.papers,.posts,.layers,.bars,.links,.work,.kit,.row>div:not(.gl):not(.card)';
+const parts = slides.map(s => {
+  $$('h1,h2', s).forEach(split); const P = [];
+  const walk = e => { for (const c of e.children) { if (/^H[12]$/.test(c.tagName)) continue; if (c.matches(BOX)) walk(c); else P.push(c); } }; walk(s.querySelector('.in')); return {words: $$('h1 .w,h2 .w', s), blocks: P};
+});
+const count = el => { const text = el.dataset.end ||= el.textContent, m = text.match(/[\d,.]+/); if (!m) return; const end = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, t0 = performance.now() + 250; el.run = t0;
+  const tick = now => { if (el.run !== t0) return; const x = Math.min(1, Math.max(0, (now - t0) / 1300)), k = 1 - Math.pow(1 - x, 4); el.textContent = x < 1 ? text.replace(m[0], (end * k).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec})) : text; if (x < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+
+// ---- transitions ----
+const SOFT = 'cubic-bezier(.16,1,.3,1)', SHEET = 'cubic-bezier(.32,.72,0,1)', AWAY = 'cubic-bezier(.45,0,.75,.3)';
+let now = -1, live = [], timer = 0, tidy = null;
+const run = (el, frames, o) => { const a = el.animate(frames, {easing: SOFT, fill: 'backwards', ...o}); live.push(a); return a; };
+const settle = () => { clearTimeout(timer); live.forEach(a => a.cancel()); live = []; tidy?.(); tidy = null; };
+// el moves from rectangle A to where it is now, showing as much of itself as A had room for
+const grow = (el, A, ra, o) => { const B = el.getBoundingClientRect(), k = Math.max(A.width / B.width, A.height / B.height), x = Math.max(0, (B.width - A.width / k) / 2), y = Math.max(0, (B.height - A.height / k) / 2), rb = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  return run(el, [{transform: `translate(${A.x + A.width / 2 - B.x - B.width / 2}px,${A.y + A.height / 2 - B.y - B.height / 2}px) scale(${k})`, clipPath: `inset(${y}px ${x}px round ${ra / k}px)`}, {transform: 'none', clipPath: `inset(0 0 round ${rb}px)`}], {duration: 1000, easing: SHEET, ...o}); };
+const enter = (i, d, from) => {   // from: {rect, radius, time} of the clip that carries over
+  const s = slides[i], {words, blocks} = parts[i], bleed = s.querySelector('.bleed'), gl = s.querySelector('.over>.gl'), lead = from ? 280 : bleed ? 400 : 260, rise = d * innerHeight * .06;
+  words.forEach((w, k) => run(w, [{opacity: 0, transform: `translateY(${d * .45}em) scale(.96)`, filter: 'blur(12px)'}, {opacity: 1, transform: 'none', filter: 'blur(0)'}], {duration: 950, delay: lead + k * 45}));
+  if (bleed && !from) { run(bleed, [{clipPath: 'inset(20% 24% round 56px)', opacity: 0, transform: `translateY(${rise * 3}px)`}, {opacity: 1, offset: .3}, {clipPath: 'inset(0 0 round 0px)', opacity: 1, transform: 'none'}], {duration: 1150, easing: SHEET}); run(bleed.firstElementChild, [{transform: 'scale(1.22)'}, {transform: 'none'}], {duration: 1700}); }
+  if (gl) run(gl, [{opacity: 0}, {opacity: 1}], {duration: 500, easing: 'ease'});
+  let n = 0, m = 0; const after = lead + Math.min(8, words.length) * 45;
+  for (const b of blocks) {
+    const shot = b.matches('figure') && b.querySelector('.shot'), cap = b.querySelector?.('figcaption');
+    if (from && shot && shot.dataset.clip === from.clip) { if (cap) run(cap, [{opacity: 0}, {opacity: 1}], {duration: 600, delay: 700}); continue; }
+    if (b.matches('figure,.gl,.map>a,img')) run(b, [{opacity: 0, transform: `translateY(${rise * 1.5}px) scale(.93)`}, {opacity: 1, offset: .45}, {opacity: 1, transform: 'none'}], {duration: 1250, delay: lead - 40 + m++ * 85});
+    else run(b, [{opacity: 0, transform: `translateY(${d * 26}px)`}, {opacity: 1, transform: 'none'}], {duration: 900, delay: after + n++ * 65});
+  }
+  $$('.n', s).forEach(count); $$('.bars i', s).forEach((b, k) => run(b, [{transform: 'scaleX(0)'}, {transform: 'none'}], {duration: 1300, delay: after + 200 + k * 140}));
+  $$('tbody tr', s).forEach((b, k) => run(b, [{opacity: 0, transform: 'translateX(22px)'}, {opacity: 1, transform: 'none'}], {duration: 800, delay: after + 180 + k * 90}));
+};
+const leave = (s, d, kept) => {
+  const bleed = s.querySelector('.bleed'), o = {duration: 340, easing: AWAY, fill: 'forwards'};
+  for (const e of s.children) { if (e === bleed) { if (!kept) run(e, [{opacity: 1, transform: 'none', clipPath: 'inset(0 0 round 0px)'}, {opacity: 0, transform: `translateY(${-d * 8}vh) scale(.9)`, clipPath: 'inset(5% 5% round 48px)'}], {...o, duration: 520}); continue; }
+    run(e, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: kept ? 'scale(.98)' : `translateY(${-d * 7}vh) scale(.96)`}], e.matches('.gl') ? {...o, duration: 360} : o); }
+};
+const announce = i => dispatchEvent(new CustomEvent('deck', {detail: {slide: slides[i], near: slides.slice(Math.max(0, i - 1), i + 3)}}));
+const mark = i => {
+  now = i; const s = slides[i], dark = s.matches('.open,.full'); document.body.classList.toggle('sheet', wide.matches && !!s.querySelector('.gl')); $('#count').textContent = `${i + 1} / ${slides.length}`; nav.classList.toggle('dark', dark && wide.matches); document.body.classList.toggle('toned', dark && wide.matches); document.body.classList.toggle('ended', wide.matches && s.matches('.end'));
+  let k = i; while (k > 0 && !('nav' in slides[k].dataset)) k--; for (const a of $$('a', nav)) a.hash === '#' + slides[k].id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  const a = nav.querySelector('[aria-current]'), h = $('#here'); h.style.opacity = a ? 1 : 0; if (!a) return;   // the last slide has no link
+  h.style.width = a.offsetWidth + 'px'; h.style.transform = `translateX(${a.offsetLeft}px)`; if (!wide.matches) nav.scrollTo({left: a.offsetLeft - 60, behavior: calm ? 'auto' : 'smooth'});
+};
+const go = (i, back) => {
+  i = Math.max(0, Math.min(slides.length - 1, i)); if (i === now) return;
+  if (!wide.matches) { slides[i].scrollIntoView(); return; }
+  settle(); const a = slides[now], b = slides[i], d = back ?? (i > now ? 1 : -1); let from = null;
+  // a clip that is on both slides carries over: the card on the overview grows into the slide it opens
+  if (a && !calm) for (const x of $$('[data-clip]', b)) { const y = $(`.slide.on [data-clip="${x.dataset.clip}"]`); if (y) { const v = y.querySelector('video'); from = {clip: x.dataset.clip, el: x, old: y, rect: y.getBoundingClientRect(), radius: parseFloat(getComputedStyle(y).borderTopLeftRadius) || 0, time: v.currentTime}; break; } }
+  b.classList.add('on'); b.style.zIndex = 2; if (a) a.style.zIndex = 1; mark(i); announce(i);
+  for (const s of slides.slice(Math.max(0, i - 1), i + 3)) for (const v of $$('video', s)) { if (v.preload === 'none') v.preload = 'auto'; if (whole) viaMemory(v); }
+  history.replaceState(null, '', '#' + (b.id || i + 1));
+  if (!a) { if (!calm) enter(i, 1, null); timer = setTimeout(settle, 4000); return; }
+  tidy = () => { a.classList.remove('on'); a.style.zIndex = b.style.zIndex = ''; if (from) from.old.style.visibility = ''; };
+  for (const v of $$('video', b)) v.first = v.held = false; for (const v of $$('video', a)) { clearTimeout(v.late); v.late = 0; v.held = true; if (v !== from?.old.querySelector('video')) v.pause(); }
+  if (calm) { settle(); return; }
+  if (from) { const v = from.el.querySelector('video'); v.first = true; try { v.currentTime = from.time; } catch {} from.old.style.visibility = 'hidden'; grow(from.el, from.rect, from.radius); }
+  leave(a, d, !!from); enter(i, d, from);
+  const gone = tidy; timer = setTimeout(() => { gone(); tidy = null; timer = setTimeout(settle, 3400); }, 640);
+};
+
+// ---- keys, wheel, swipe, links ----
+const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
+$('#prev').onclick = () => go(now - 1); $('#next').onclick = () => go(now + 1); $('#full').onclick = full;
+addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a) { e.preventDefault(); go(slides.indexOf($(a.hash))); } });
+addEventListener('keydown', e => {
+  if (film.open || e.target.closest?.('input') || e.metaKey || e.ctrlKey || e.altKey || (e.key === ' ' && e.target.closest?.('button,a'))) return;
+  const k = {ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1}[e.key];
+  if (k && wide.matches) go(now + k); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1); else if (e.key === 'f' || e.key === 'F') full(); else return;
+  e.preventDefault();
+});
+// one push on a wheel or trackpad is one slide; the coasting after it does not count
+let sum = 0, last = 0, size = 0, hold = 0;
+addEventListener('wheel', e => { if (!wide.matches || film.open || e.ctrlKey) return; e.preventDefault(); const t = e.timeStamp || performance.now(), v = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX, m = Math.abs(v), fresh = t - last > 140 || (m > size * 1.6 + 14 && t > hold); last = t; if (fresh) { sum = 0; hold = Math.min(hold, t + 1); } size = m; if (t < hold || (sum === null && !fresh)) return; sum = (sum || 0) + v * (e.deltaMode ? 30 : 1); if (Math.abs(sum) > 42) { go(now + Math.sign(sum)); sum = null; hold = t + 520; } }, {passive: false});
+let p0 = null; addEventListener('touchstart', e => { p0 = e.touches.length === 1 && !e.target.closest('.gl,input,nav,dialog') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, {passive: true});
+addEventListener('touchend', e => { if (!p0 || !wide.matches) return; const x = e.changedTouches[0].clientX - p0[0], y = e.changedTouches[0].clientY - p0[1], v = Math.abs(x) > Math.abs(y) ? x : y; if (Math.abs(v) > 50) go(now - Math.sign(v)); });
+let rest; const wake = ms => { document.body.classList.remove('idle'); clearTimeout(rest); rest = setTimeout(() => document.body.classList.add('idle'), ms || 2400); };
+for (const k of ['pointermove', 'pointerdown', 'focusin']) addEventListener(k, () => wake()); wake(5200);
+
+// ---- phones and small windows: a normal page whose slides come in once ----
+const seen = new IntersectionObserver(es => es.forEach(e => { if (!wide.matches && e.isIntersecting) { const i = slides.indexOf(e.target); mark(i); } }), {rootMargin: '-50% 0px -50% 0px'}), first = new IntersectionObserver(es => es.forEach(e => { if (wide.matches || !e.isIntersecting || e.target.shown) return; e.target.shown = true; const i = slides.indexOf(e.target); announce(i); if (!calm) enter(i, 1, null); }), {threshold: .12});
+slides.forEach(s => { seen.observe(s); first.observe(s); });
+const mode = () => { settle(); const i = Math.max(0, now); document.body.classList.toggle('deck', wide.matches); slides.forEach(s => s.classList.remove('on')); if (wide.matches) { for (const v of $$('.slide video')) if (v.url?.includes('/m/')) load(v, big(v.url)); now = -1; go(i); } else { document.body.classList.remove('toned', 'sheet', 'ended'); nav.classList.remove('dark'); if (now > 0) slides[i].scrollIntoView({behavior: 'instant'}); } };
+const h = location.hash.slice(1), at = /^\d+$/.test(h) ? h - 1 : slides.findIndex(s => s.id && s.id === h); now = Math.max(0, Math.min(slides.length - 1, at)); wide.onchange = mode;
+document.readyState === 'complete' ? mode() : addEventListener('DOMContentLoaded', mode);
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => now >= 0 && mark(now), 150); });
+window.deck = {go, slides, settle, get now() { return now; }};   // for tests
+}
+</script>
+</body>
+</html>
