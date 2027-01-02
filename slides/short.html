@@ -88,6 +88,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{white-space:nowrap;text-align:left;padding:.55em 1em .55em 0;border-bottom:1px solid var(--line);font-weight:400}tbody tr:last-child td{border:0}
 th{color:var(--soft);font-size:var(--c)}td b{font-weight:700}
 .mosaic{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:var(--g);align-items:start}.mosaic>div{display:grid;gap:calc(1.2*var(--u))}
+/* a light clip that fills the slide, text on the left */
+.lit .bleed{background:#ededf0}.lit .bleed::after{background:linear-gradient(90deg,rgba(226,238,250,.98),rgba(226,238,250,.95) 27%,rgba(226,238,250,0) 50%)}.lit .in{position:relative;pointer-events:none}.lit .in>*{max-width:calc(29*var(--u))}.lit a,.lit button{pointer-events:auto}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(1.2*var(--u)) var(--g)}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4 .shot{aspect-ratio:var(--gr,1.5);--rad:calc(1.2*var(--u))}.grid4 figcaption{margin-top:calc(.55*var(--u));line-height:1.3}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 calc(2*var(--u));margin:0}
@@ -99,7 +101,16 @@ button.go{appearance:none;border:0;background:none;padding:0;font:inherit;font-w
 /* links: a chevron after the word, and round buttons on the first and last slide */
 .go{color:var(--act);text-decoration:none;white-space:nowrap;font-weight:500}.go::after{content:"\203A";margin-left:.22em;display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)}.go:hover::after{transform:translateX(.2em)}.go:hover{text-decoration:underline;text-underline-offset:.2em}
 .go+.go{margin-left:.9em}.links .go+.go{margin-left:0}
-.about{gap:calc(1.75*var(--u))}.about .side{align-items:start}.papers .corl{display:flex;align-items:center;gap:calc(1*var(--u));margin-top:calc(.35*var(--u))}.corl img{height:calc(2.4*var(--u));width:auto;flex:none}.row1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5em 2em}.row1 p{max-width:none}.posts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(1.5*var(--u))}.posts a{text-decoration:none;font-size:var(--c);line-height:1.32;color:var(--soft)}.posts img{display:block;width:100%;aspect-ratio:1.95;object-fit:cover;border-radius:calc(1.1*var(--u));box-shadow:0 calc(.5*var(--u)) calc(1.8*var(--u)) rgba(0,32,91,.17);transition:transform .6s cubic-bezier(.16,1,.3,1)}.posts a:hover img{transform:scale(1.03)}.posts span{display:block;margin-top:calc(.6*var(--u))}.posts b{display:block;color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:calc(1.5*var(--u))}.posts.c3{--n:3;--a:2.2}.posts.c4{--n:4;--a:1.85}.posts a{position:relative;text-decoration:none;font-size:var(--c);line-height:1.32;color:var(--soft)}.posts .shot{aspect-ratio:var(--a,1.95);border-radius:calc(1.1*var(--u));box-shadow:0 calc(.5*var(--u)) calc(1.8*var(--u)) rgba(0,32,91,.17);transition:transform .6s cubic-bezier(.16,1,.3,1)}.posts a:hover .shot{transform:scale(1.03)}.posts span{display:block;margin-top:calc(.6*var(--u))}.posts b{display:block;color:var(--ink)}
+.posts .lg{position:absolute;z-index:1;left:calc(.8*var(--u));top:calc(.8*var(--u));width:auto;height:calc(2.5*var(--u));aspect-ratio:auto;padding:calc(.35*var(--u)) calc(.6*var(--u));background:rgba(255,255,255,.92);border-radius:calc(.7*var(--u))}
+/* section title pages: number and title on the left, four highlights on the right */
+.side.sec{grid-template-columns:calc(27.5*var(--u)) minmax(0,1fr);gap:calc(3*var(--u))}.sec h2{font-size:calc(4.7*var(--u))}.no{font:700 calc(10*var(--u))/.85 var(--font);letter-spacing:-.045em;color:rgba(255,255,255,.42)}
+.title.num{display:flex;align-items:center;gap:calc(2*var(--u));max-width:none}.num .no{font-size:calc(5.6*var(--u))}.num h2{font-size:calc(var(--k,4.7)*var(--u))}
+/* a picture over a drawing that fills the slide, and a row of numbers on one line */
+.sixty{width:60%}.line{align-items:baseline;gap:calc(2.6*var(--u))}.line .facts{gap:0 calc(1.9*var(--u))}.line .facts li{max-width:none;white-space:nowrap;color:var(--ink)}.line .facts .n{display:inline;font-size:calc(2.3*var(--u));margin:0 .22em 0 0}.line .cap{margin:0;white-space:nowrap}
+.tops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(1.5*var(--u)) calc(1.8*var(--u))}.tops a{text-decoration:none;font-size:var(--c);line-height:1.34;color:var(--soft)}.tops .shot{aspect-ratio:1.778;border-radius:calc(1.3*var(--u));box-shadow:0 calc(.6*var(--u)) calc(2.2*var(--u)) rgba(0,16,48,.3);transition:transform .6s cubic-bezier(.16,1,.3,1)}.tops a:hover .shot{transform:scale(1.025)}.tops span{display:block;margin-top:calc(.7*var(--u))}.tops b{display:block;font:600 calc(1.62*var(--u))/1.25 var(--font);letter-spacing:-.016em;color:var(--ink)}.tops .lead{grid-column:1/-1}.tops .lead .shot{aspect-ratio:2.85}
+.xp{--ink:#fff;--soft:#dcebf8;background:linear-gradient(165deg,var(--deep1),var(--deep2) 55%,var(--deep3));border-radius:var(--rad);padding:calc(1.1*var(--u)) calc(1.3*var(--u)) calc(1.2*var(--u));color:var(--ink)}.xp h3{font-size:calc(1.6*var(--u));margin-bottom:calc(.8*var(--u))}.xp .posts{gap:calc(1.2*var(--u))}.xp .shot{box-shadow:none}
+.side.me{grid-template-columns:calc(22.5*var(--u)) minmax(0,1fr)}.who{display:grid;gap:calc(1.35*var(--u))}.who>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rad);box-shadow:0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17)}.who .text{gap:calc(1.1*var(--u))}.who .facts a{color:inherit;text-decoration:none}.who .links{gap:.4em .6em;font-size:calc(1.5*var(--u))}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1.5em}
 .pill{display:inline-flex;align-items:center;min-height:max(44px,calc(3.4*var(--u)));padding:0 1.5em;border-radius:99px;background:var(--act);color:#fff;text-decoration:none;font-weight:600;transition:transform .35s cubic-bezier(.16,1,.3,1)}.pill:hover{transform:scale(1.04)}
 .open .pill{background:#fff;color:#00205b}
@@ -121,6 +132,13 @@ input[type=range]{accent-color:var(--act);height:44px;margin:0;cursor:pointer}
 .say{position:absolute;inset:auto 0 calc(7*var(--u) + 58px);z-index:2;font-size:var(--c);color:var(--soft);pointer-events:none;font-variant-numeric:tabular-nums}
 .say b{display:block;font:700 calc(2.6*var(--u))/1.2 var(--font);letter-spacing:-.022em;color:var(--ink)}
 .over .say{inset-inline:max(16px,calc(50% - 44*var(--u)));text-align:left}
+/* the lemon run: the robot as a drawing, what it recorded beside it, three points below */
+.run>.gl>canvas{mask-image:linear-gradient(transparent 4%,#000 18%,#000 66%,transparent 82%);-webkit-mask-image:linear-gradient(transparent 4%,#000 18%,#000 66%,transparent 82%)}
+.run>.in{display:grid;grid-template:auto auto auto/1fr calc(33.6*var(--u));gap:calc(1.5*var(--u)) calc(2*var(--u));align-content:center}.run .film{align-self:end;justify-self:end;margin:0}.run .rec{grid-column:2}.run .rec .shot{background:#fff}
+.keys{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2*var(--u));font-size:var(--c);color:var(--soft);line-height:1.38}.keys b{display:block;font:700 calc(2*var(--u))/1.25 var(--font);letter-spacing:-.018em;color:var(--ink);margin-bottom:.2em}
+.heads{display:flex;align-items:baseline;justify-content:space-between;gap:calc(2*var(--u));width:100%}.six{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.3*var(--u)) calc(1.7*var(--u));width:100%}.six figcaption{margin-top:calc(.55*var(--u));color:var(--soft)}.six figcaption b{color:var(--ink);letter-spacing:-.01em}
+.newton{font:700 calc(1.5*var(--u))/1 var(--font)!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#00205b!important;background:rgba(255,255,255,.88);padding:.34em .6em;border-radius:99px}.newton.hard{background:#ffd84d}
+[data-scene=lemon] .say{inset:auto auto calc(17.4*var(--u)) max(16px,calc(50% - 44*var(--u)));text-align:left;background:rgba(255,255,255,.9);color:#33527f;padding:calc(.7*var(--u)) calc(1.3*var(--u));border-radius:calc(1.2*var(--u))}[data-scene=lemon] .say b{font-size:calc(1.75*var(--u));color:#00205b}
 [data-scene=cage] .say{inset:0 0 auto auto;max-width:11em;text-align:right}[data-scene=cage] .say b{font-size:calc(4.3*var(--u))}
 .time{flex-wrap:nowrap}.pp{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 10px rgba(0,32,91,.2);cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1)}.pp:hover{transform:scale(1.08)}.pp svg{width:22px;height:22px;display:block;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .strip{position:relative;flex:1;height:44px}.strip canvas{position:absolute;inset:15px 0;width:100%;height:14px;border-radius:99px}
@@ -129,7 +147,7 @@ input[type=range]{accent-color:var(--act);height:44px;margin:0;cursor:pointer}
 .strip input::-moz-range-thumb{width:10px;height:34px;border:0;border-radius:9px;background:#fff;box-shadow:0 1px 8px rgba(0,32,91,.45)}
 .key4{display:grid;grid-template-columns:repeat(2,max-content);gap:.35em 1.6em;font-size:var(--c);color:var(--soft)}.key4 i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.5em;vertical-align:-.05em;background:var(--c1)}.key4 b{color:var(--ink)}
 .fig{flex:var(--r) 1 0;min-width:0}.fig>.gl{border-radius:var(--rad,calc(1.6*var(--u)));overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}.cap{font-size:var(--c);line-height:1.38;color:var(--soft);margin-top:calc(.9*var(--u))}
-.poster{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;border-radius:calc(1.6*var(--u));box-shadow:0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17)}.low{justify-content:space-between;align-items:flex-end}
+.zoom{display:block;position:relative;width:100%;min-width:0;padding:0;border:0;background:none;cursor:zoom-in}.zoom:disabled{cursor:auto}.br{display:none}.poster{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;border-radius:calc(1.6*var(--u));box-shadow:0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17)}.low{justify-content:space-between;align-items:flex-end}
 .work{display:grid;grid-template-columns:minmax(0,1fr) calc(46.6*var(--u));grid-template-rows:auto minmax(0,1fr);gap:calc(1.2*var(--u)) calc(1.6*var(--u))}.work .kit{grid-area:1/2/3/3}.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(.9*var(--u)) calc(1*var(--u))}.kit .wide{grid-column:1/3}.kit .shot,.kit .poster{--rad:calc(1.2*var(--u));border-radius:calc(1.2*var(--u))}.kit figcaption,.kit .cap{margin-top:calc(.4*var(--u));line-height:1.3;color:var(--ink);font-weight:600}.hub{display:flex;flex-direction:column;min-width:0}.hub .gl{flex:1;aspect-ratio:auto;min-height:0}.hub p{max-width:calc(44*var(--u));margin:0 auto;text-align:center;text-wrap:balance}.tag.call{color:var(--ink);font-weight:600}
 .stack{align-content:center}.stack button{display:block;border:0;background:none;color:inherit;font:600 calc(1.12em)/1.3 var(--font);letter-spacing:inherit;text-align:left;cursor:pointer;padding:0;color:var(--ink)}.stack .shot{cursor:pointer}.stack .shot{transition:box-shadow .5s}.stack figure:has([aria-pressed=true]) .shot{box-shadow:0 0 0 calc(.32*var(--u)) #fff,0 calc(.9*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.17)}
 dl.rows{font-size:max(15px,calc(1.45*var(--u)));line-height:1.34}.rows button{border:0;background:none;color:inherit;font:inherit;font-weight:600;letter-spacing:inherit;text-align:left;cursor:pointer;padding:.46em 0;margin:-.46em 0}
@@ -140,7 +158,7 @@ h1{font-size:calc(7.4*var(--u));line-height:.98;letter-spacing:-.038em}.cover p{
 .map{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:var(--g)}
 .map a{text-decoration:none;display:flex;flex-direction:column;background:var(--card);border-radius:calc(2*var(--u));padding:calc(.7*var(--u));font-size:var(--c);line-height:1.36;color:var(--soft);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s,background .3s}
 .map a:hover{transform:scale(1.018);background:rgba(255,255,255,.85);box-shadow:0 calc(1*var(--u)) calc(3.4*var(--u)) rgba(0,32,91,.16)}
-.map a:first-child{grid-row:1/3;font-size:var(--b)}.map a:first-child span{margin:auto 0;padding:calc(1*var(--u)) calc(1.4*var(--u))}.map a:first-child b{margin-bottom:.3em}.map figure{flex:none}.map a:first-child .shot{aspect-ratio:1.778}.map [data-v=cage_idea] video{transform:scale(1.95);transform-origin:97% 52%}
+.map a:first-child{grid-row:1/3;font-size:var(--b)}.map a:first-child span{margin:auto 0;padding:calc(1*var(--u)) calc(1.4*var(--u))}.map a:first-child b{margin-bottom:.3em}.map figure{flex:none}.map a:first-child .shot{aspect-ratio:1.778}
 .map .shot{aspect-ratio:2.05;border-radius:calc(1.4*var(--u));box-shadow:none}
 .map span{display:block;padding:calc(.8*var(--u)) calc(.7*var(--u)) calc(.4*var(--u))}
 .map b{display:block;font:700 calc(1.8*var(--u))/1.2 var(--font);letter-spacing:-.022em;color:var(--ink)}.map a:first-child b{font-size:calc(3.1*var(--u))}
@@ -158,7 +176,14 @@ dialog{border:0;padding:0;background:#000;width:min(92vw,158svh);border-radius:c
 dialog[open]{opacity:1;transform:none}@starting-style{dialog[open]{opacity:0;transform:scale(.9)}}
 dialog::backdrop{background:rgba(3,20,52,.62);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 dialog video{display:block;width:100%;max-height:90svh}
+dialog img{display:block;width:100%}dialog.pic{width:96vw;max-height:92svh;overflow:auto;background:#fff}.pic video,dialog:not(.pic) img{display:none}.pic button,.peek button{position:fixed}dialog.peek{width:96vw}.peek video{max-height:80svh}
 dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:rgba(255,255,255,.86);color:#00205b;font:600 16px var(--font);cursor:pointer}
+/*framework*/
+.flow{position:relative}.slide .flow .gl{position:absolute;left:65.469%;top:4.630%;width:34.531%;height:67.593%;min-height:0;aspect-ratio:auto;border-radius:calc(1.24*var(--u)) calc(1.24*var(--u)) 0 0;overflow:hidden;background:linear-gradient(174deg,var(--print1),var(--print2) 55%,var(--print3))}.flow svg{display:block;width:100%;height:auto;overflow:visible}.flow .tall{display:none}.flow text{fill:var(--ink);letter-spacing:-.012em}.flow .head,.flow .nm,.flow .key{font-weight:650}.flow .key{fill:#2c4f86}.flow .sb{fill:#46618c}.flow .panel{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.75)}.flow .card,.flow .agent,.flow .user{fill:#fff}.flow .thing{fill:#cbddf4}.flow .tag{fill:rgba(255,255,255,.92)}.flow text.hero{fill:#fff!important}.flow text.sb.hero{fill:#b9cdec!important}.flow text.nm{fill:var(--ink)}.flow text.sb.agent,.flow text.sb.thing{fill:#46618c}
+.flow .badge.agent{fill:#e9f5d3}.flow .badge.thing{fill:#fff}.flow .badge.user{fill:#e6eef9}.flow .badge.hero{fill:#76b900!important}.flow .ic{fill:none!important;stroke:#00205b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.flow .ic.agent{stroke:#4f8200}.flow .ic.thing,.flow .ic.user{stroke:#24559b}.flow .ic.hero{stroke:#fff;stroke-width:1.7}
+.flow .ln{fill:none;stroke:#5b7aa6;stroke-width:2.2}.flow .opt{stroke-dasharray:2 6;stroke-linecap:round}.flow .ln.see{stroke:#76b900;stroke-width:2.6}.flow .ln.fix{stroke:#d1452c;stroke-width:2.6}.flow .pill{fill:#fff;stroke-width:2}.flow rect.see{stroke:#76b900}.flow rect.fix{fill:#d1452c}.flow .pt{font-weight:600}.flow text.pt.fix{fill:#fff}
+.flow .run{fill:none;stroke:#00205b;stroke-width:5;stroke-linecap:round;opacity:0;stroke-dashoffset:18}.flow .run.see{stroke:#4f8200}.flow .run.fix{stroke:#ff8a70}.slide.on .flow .run,body:not(.deck) .flow .run{animation:run 7.6s linear infinite}@keyframes run{0%{stroke-dashoffset:18;opacity:0}1%{opacity:1}9%{opacity:1}10.5%{stroke-dashoffset:var(--l);opacity:0}100%{stroke-dashoffset:var(--l);opacity:0}}@media(prefers-reduced-motion:reduce){.flow .run{display:none}}
+/*/framework*/
 @media(max-width:900px),(max-height:480px){
  :root{--u:10px;--t:36px;--b:17px;--c:15px;--g:18px;--rad:18px}
  html{scroll-padding-top:52px;scroll-behavior:smooth}body{padding-top:0}
@@ -167,33 +192,67 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
  th,td{padding-right:.6em}th:last-child,td:last-child{padding-right:0}td .won{padding:.1em .4em}
  h1{font-size:52px}h3{font-size:22px}.cover p{font-size:19px}.cover .in{padding-top:92px}
  .side,.side.flip,.side.stack,.title,.mosaic,.map{grid-template-columns:minmax(0,1fr);gap:22px}.steps{grid-template-columns:minmax(0,1fr)}
- .row .fig{flex:none;width:100%}.slide .fig>.gl{height:auto;min-height:0;aspect-ratio:var(--r)}
- .work{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:26px}.work .kit{grid-area:auto}.kit{gap:16px 14px}.hub .gl{flex:none;height:min(112vw,560px)}.low{align-items:flex-start}
+ .work{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:26px}.work .kit{grid-area:auto}.kit{gap:16px 14px}.hub .gl{flex:none;height:min(88vw,46svh)}.low{align-items:flex-start}
  .title,.text{gap:14px}.mid{text-align:left;align-items:stretch}.mid .title{justify-items:start}.mid figure.big{width:auto}
  .map a:first-child{grid-row:auto}.map .shot,.map a:first-child .shot{aspect-ratio:1.78}.map b,.map a:first-child b{font-size:21px}.slide .steps{display:grid;gap:8px}.steps .card{display:flex;align-items:baseline;gap:12px;padding:9px 14px;border-radius:14px}.steps b{font-size:17px;margin:0;min-width:4.6em}.layers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .papers li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px}.papers .corl{margin:0;gap:8px}.cover .pill{margin-inline:18%}
+ .sixty{width:100%;max-width:max(60%,calc(63svh*1.513))}.line .facts li{white-space:normal;color:var(--soft)}.line .facts .n{display:block;font-size:33px;margin:0 0 .06em}.slide .line{flex-direction:column;align-items:stretch}
+ .title.num{display:grid;gap:8px}.num .no{font-size:60px}.num h2{font-size:40px}
+ .side.sec{grid-template-columns:minmax(0,1fr);gap:22px}.sec .text{gap:8px}.sec h2{font-size:40px}.no{font-size:60px}.tops{gap:20px 12px}.tops b{font-size:16px}.tops a{font-size:14px}
+ .side.me{grid-template-columns:minmax(0,1fr)}.xp{padding:14px 14px 16px;border-radius:20px}.xp h3{font-size:20px;margin-bottom:12px}.xp .posts{gap:14px 12px}.who{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px;align-items:center}.who h2{grid-column:1/-1}.who .text{gap:10px}.who .links{font-size:inherit}.posts .lg{left:8px;top:8px;height:30px;padding:4px 7px;border-radius:8px}
  .slide .facts{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:14px 12px}.facts .n{font-size:33px}.facts li{max-width:220px}
- .bars i{height:14px}.papers{columns:1}.posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.end h2{font-size:52px}.end .links{justify-content:flex-start}figcaption .big{font-size:27px}
+ .bars i{height:14px}.papers{columns:1}.posts{gap:16px 12px}.end h2{font-size:52px}.end .links{justify-content:flex-start}figcaption .big{font-size:27px}
+ .lit{display:flex;flex-direction:column}.lit .bleed{order:1;position:relative;inset:auto;flex:none;width:100%;aspect-ratio:1.778}.lit .bleed::after{display:none}.lit .in>*{max-width:none}.lit .in{padding-bottom:26px}
+ .slide .fig>.gl{height:auto;min-height:0;aspect-ratio:var(--r)}
  .full{min-height:86svh;display:flex;align-items:flex-end}.full.top{align-items:flex-start}.full h2{font-size:42px}.full .in{padding-bottom:44px}.pip{position:relative!important;right:auto;bottom:auto;width:auto}
- .over{display:flex;flex-direction:column}.over>.in{order:-1;padding-bottom:0}.over>.gl{position:relative;inset:auto;height:min(78svh,540px)}.gl{min-height:min(70svh,430px);aspect-ratio:auto}
- .over.cover>.gl{height:auto;min-height:0;aspect-ratio:1.25}.narrow>.in>*{max-width:none}.narrow>.gl>canvas{mask-image:none;-webkit-mask-image:none}
+ .over{display:flex;flex-direction:column}.over>.in{order:-1;padding-bottom:0}.over>.gl{position:relative;inset:auto;height:min(78svh,540px)}.gl{min-height:min(44svh,380px);aspect-ratio:auto}
+ .over.cover>.gl{height:auto;min-height:0;aspect-ratio:1.75}.narrow>.in>*{max-width:none}.narrow>.gl>canvas{mask-image:none;-webkit-mask-image:none}
  .seg{flex-wrap:wrap;justify-content:center;border-radius:26px}.over .ctl{justify-content:center;bottom:14px}.over .ctl.time{inset-inline:20px}.say b{font-size:24px}.over .say{bottom:74px}[data-scene=cage] .say b{font-size:38px}
  nav{inset:0 0 auto;transform:none;border-radius:0;height:50px;overflow-x:auto;scrollbar-width:none;font-size:15px;box-shadow:0 1px 0 rgba(0,32,91,.1)}nav #count,nav button{display:none}.idle nav:not(:hover,:focus-within){opacity:1;transform:none}
 }
+@media(max-width:900px) and (min-height:481px){   /* full-screen clips: the whole picture across the page, the text above or below it */
+ /*framework-phone*/.slide .flow{width:100%;max-width:460px;margin-inline:auto}.flow .wide{display:none}.flow .tall{display:block}.slide .flow .gl{left:2.188%;top:63.919%;width:95.625%;height:26.439%;border-radius:9px 9px 0 0}/*/framework-phone*/
+ .slide.fit{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:#06214a}.fit .bleed{position:relative;inset:auto;flex:none;aspect-ratio:1.778}.slide.fit .bleed::after{display:none}.fit .in{padding-block:22px 44px}.fit.top .in{order:-1;padding-block:44px 24px}
+ /* upright screens: no picture taller than about two fifths of the screen, small ones two abreast. A tap shows a picture or clip larger. */
+ .slide figure,.slide .fig{width:100%;max-width:calc(42svh*var(--pr,var(--r,9)));margin-inline:auto}.slide .row{gap:18px 12px}.row figure[data-pr]{flex-grow:var(--pr)}
+ .slide figure[data-pr] .shot{aspect-ratio:var(--pr)}   /* data-p: a clip cut again for upright screens (tools/phone_cuts.py), --pr: its shape */
+ .over:not(.cover)>.gl{height:min(50svh,430px)}
+ .mosaic>div:has(>figure){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.mosaic>div:has(>.bars)>figure{grid-row:1/3}
+ .slide .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map a:first-child{grid-column:1/-1}
+ .posts{gap:12px}.slide .posts.c3 b{line-height:1.2}
+ .slide .row:has(>figure:nth-child(3)){flex-wrap:wrap}.row>figure:first-child:has(~figure~figure){flex-basis:100%}
+ .slide .grid4.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row:has(table){flex-direction:column}.row:has(table)>*{flex:none!important;width:100%}.slide .row:has(table) figure{max-width:440px}
+ .mosaic .bars div{grid-template-columns:auto minmax(0,1fr) 1.4em;gap:.5em}.mosaic .bars{grid-template-columns:minmax(0,1fr)}
+ [data-scene=cage] .say{max-width:none}
+ .slide .lab{display:flex;flex-wrap:wrap;gap:16px 12px}.lab>div{display:contents}.slide .lab figure{flex:0 0 calc(var(--s)*(100% - 12px));max-width:none;margin:0}
+ .lab [data-v=cid_toss]{--s:.619}.lab [data-v=cid_rice]{order:1;--s:.379}.lab [data-v=cid_push4]{order:2;--s:.706}.lab [data-v=cid_ball4]{order:3;--s:.292}
+ .shot{cursor:zoom-in}a .shot{cursor:pointer}.zoom::after{content:"";position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%2300205b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.500 7.500h4v4M18.300 7.700l-4 4M11.500 18.500h-4v-4M7.700 18.300l4-4'/%3E%3C/svg%3E");box-shadow:0 1px 5px rgba(0,32,91,.25)}
+}
 @media(max-width:600px){
- .slide .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map a:first-child{grid-column:1/-1}.map span,.map a:first-child span{font-size:14px;padding:9px 6px 5px}.slide .map b{font-size:16px;margin:0 0 .15em}.slide .map a:first-child b{font-size:21px}
+ .slide .posts{grid-template-columns:repeat(6,minmax(0,1fr))}.posts a{grid-column:span 2}.posts a:nth-child(-n+2),.posts.c3 a,.posts.c4 a{grid-column:span 3}.posts.c3 a:first-child{grid-column:1/-1;--a:2.6}
+ .map span,.map a:first-child span{font-size:14px;padding:9px 6px 5px}.slide .map b{font-size:16px;margin:0 0 .15em}.slide .map a:first-child b{font-size:21px}
  .slide [data-v=nv_sim] .shot{aspect-ratio:2.05}.slide [data-v=nv_sim] video{object-position:0 50%}
- .posts a:first-child{grid-column:1/-1}.slide .side>.grid4{grid-template-columns:minmax(0,1fr);gap:18px}
- .cover .tag{display:none}
- .row{flex-direction:column;gap:22px}.row figure{flex:none;width:100%}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ th,td{padding-right:.4em;font-size:min(3.85vw,17px)}th{font-size:min(3.5vw,15px)}
+ .slide .seg{flex-wrap:nowrap;width:100%;justify-content:space-between}.seg button{flex:auto;padding:0 .3em;font-size:min(3.5vw,15px);white-space:nowrap}
+ .zoom picture .poster{aspect-ratio:var(--pr)}
+ .br{display:block;flex-basis:100%}.over.cover>.gl{aspect-ratio:1.02}.cover .tag{font-size:12.5px}
+ .row.sets,.row.pair,.row.apart{flex-direction:column;gap:22px}:is(.sets,.pair,.apart)>:is(figure,.fig){flex:none;width:100%}.slide .lab [data-v=cid_toss],.slide .lab [data-v=cid_push4]{flex-basis:100%}.lab [data-v=cid_push4]{order:0}.lab [data-v=cid_ball4]{order:1;--s:.452}.lab [data-v=cid_rice]{order:2;--s:.546}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
  dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dl>:nth-child(2){padding-top:0}
 }
 @media(max-height:480px) and (min-width:601px){
- .slide .posts{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.slide .mosaic,.slide .mosaic[style]{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.slide .mosaic>figure{max-width:none}.slide .work{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.work h2{grid-column:1/-1}.slide .hub .gl{height:78svh}.slide .steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps .card{display:block}
+ .slide .posts{grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px}.slide .mosaic,.slide .mosaic[style]{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.slide .mosaic>figure{max-width:none}.slide .work{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.work h2{grid-column:1/-1}.slide .hub .gl{height:78svh}.slide .steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps .card{display:block}
  .slide figure,.slide .fig{max-width:calc(74svh*var(--r,1.6))}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map figure{max-width:none}.map a:first-child{grid-column:1/-1;flex-direction:row;align-items:center}.map a:first-child figure{width:48%}
  .side:not(.stack),.paper,[style*="--cols"]:not(.grid4){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}.lab [data-v=cid_push4]{width:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+@media(max-width:900px),(max-height:480px){   /* the lemon run: title, drawing, recorded data, points, one below the other */
+ .run>.gl>canvas{mask-image:none;-webkit-mask-image:none}.run>.in{display:contents}.run>.in>*{margin:0 max(16px,4vw)}.slide.run>.in>h2{order:-3;margin-top:44px}.slide.run>.in>.film{order:-2;align-self:flex-start;margin-block:12px 4px}.slide.run>.gl{order:-1;height:min(46svh,400px)}
+ .slide.run>.in>.rec{width:auto;margin-block:18px 0}.slide.run>.in>.keys{grid-template-columns:minmax(0,1fr);gap:14px;margin-block:24px 44px;font-size:16px}.keys b{font-size:20px}.newton{font-size:14px!important}
+ .over [data-scene=lemon] .say,.slide [data-scene=lemon] .say{inset:auto auto 14px max(16px,4vw);padding:8px 14px;border-radius:14px}[data-scene=lemon] .say b{font-size:17px}
+ .heads{flex-direction:column;gap:8px}.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.slide .six figure{max-width:none}.six figcaption{margin-top:8px;font-size:14px;line-height:1.35}.six figcaption b{display:block;font-size:15px}
+}
+@media(max-height:480px) and (min-width:601px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.slide.run>.in>.keys{grid-template-columns:repeat(3,minmax(0,1fr))}.slide.run>.in>.rec{margin-inline:auto;width:calc(86svh*1.07)}}
+@media(min-width:601px) and (max-width:900px) and (min-height:481px){.slide.run>.in>.rec{margin-inline:auto;width:100%}}
 </style>
 </head>
 <body>
@@ -202,73 +261,79 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
 <section class="slide cover over print" id="top" data-nav><div class="gl" data-scene="lineup"></div><div class="in">
  <h1>Gaotian (Vector) Wang</h1>
  <p class="soft">Robotics PhD candidate at Rice University</p>
- <div class="links"><a class="pill" href="mailto:gwang@rice.edu">gwang@rice.edu</a><a class="go" href="https://vector-wangel.github.io/Gaotian_Wang_CV.pdf">CV</a><a class="go" href="https://github.com/Vector-Wangel">GitHub</a><a class="go" href="https://www.linkedin.com/in/gaotian-wang/">LinkedIn</a></div>
+ <div class="links"><a class="pill" href="mailto:gwang@rice.edu">gwang@rice.edu</a><i class="br"></i><a class="go" href="https://vector-wangel.github.io/Gaotian_Wang_CV.pdf">CV</a><a class="go" href="https://github.com/Vector-Wangel">GitHub</a><a class="go" href="https://www.linkedin.com/in/gaotian-wang/">LinkedIn</a></div>
 </div></section>
 
-<section class="slide"><div class="in about">
- <div class="text"><h2>About me.</h2>
-  <div class="row1"><p class="soft">PhD in Computer Science at Rice, advised by Kaiyu Hang.</p><div class="links"><a class="go" href="https://x.com/VectorWang2">X @VectorWang2</a><a class="go" href="https://github.com/Vector-Wangel">GitHub</a><a class="go" href="https://scholar.google.com/citations?user=RuGkkZ8AAAAJ&hl=en">Scholar</a><a class="go" href="https://www.linkedin.com/in/gaotian-wang/">LinkedIn</a></div></div></div>
- <div class="side">
-  <ul class="papers" style="columns:1">
-   <li>NVIDIA Seattle Robotics Lab<span>Research intern, May&#8211;Aug 2026. An agentic harness for code-as-policy skills on Jetson Thor.</span></li>
-   <li>XLeRobot, owner and core developer<span>$660 open-source home robot, 6k+ GitHub stars</span></li>
-   <li>Workshop on Agentic Robotics<span class="corl">Co-organizer, CoRL 2026<img src="media/corl2026.png" alt=""></span></li>
-  </ul>
-  <ul class="papers">
-  <li><a href="https://arxiv.org/abs/2410.16481">Caging in Time: robust manipulation under uncertainties</a><span>First author, IJRR 2025</span></li>
-  <li><a href="https://arxiv.org/abs/2603.18336">ManiDreams: a library for robust object manipulation</a><span>First author, IROS 2026</span></li>
-  <li><a href="https://arxiv.org/abs/2606.17385">EgoInfinity: a web-scale 4D hand-object data engine</a><span>First author, arXiv 2026</span></li>
-  <li><a href="https://arxiv.org/abs/2605.09789">Zero-shot sim-to-real: reactive catching</a><span>Second author, RSS 2026</span></li>
- </ul>
+<section class="slide"><div class="in side me">
+ <div class="who"><h2>About me.</h2>
+  <img src="media/ab_me.jpg" alt="Gaotian (Vector) Wang">
+  <div class="text"><p>PhD in Computer Science, Rice. Advisor: Kaiyu Hang.</p>
+   <ul class="facts"><li><span class="n">2.6k</span><a href="https://x.com/VectorWang2">followers on X</a></li><!-- Xiaohongshu: <li><span class="n">N</span>followers on Xiaohongshu</li> --></ul>
+   <div class="links"><a class="go" href="https://github.com/Vector-Wangel">GitHub</a><a class="go" href="https://scholar.google.com/citations?user=RuGkkZ8AAAAJ&hl=en">Scholar</a><a class="go" href="https://www.linkedin.com/in/gaotian-wang/">LinkedIn</a></div></div></div>
+ <div class="text">
+  <div class="posts c3">
+   <a href="#agents"><figure data-v="ab_nvidia" data-r="2.1"></figure><span><b>NVIDIA Seattle Robotics Lab</b>Research intern, 2026</span></a>
+   <a href="#xlerobot"><figure data-v="ab_xle" data-r="2.1"></figure><span><b>XLeRobot</b>Creator, 6k+ GitHub stars</span></a>
+   <a href="https://agentic-robotics-workshop.github.io"><figure data-v="ab_ws" data-r="2.1"></figure><img class="lg" src="media/corl2026.png" alt="CoRL 2026"><span><b>Agentic Robotics workshop</b>Co-organizer</span></a>
+  </div>
+  <div class="posts c4">
+   <a href="https://arxiv.org/abs/2410.16481"><figure data-v="ab_cage" data-r="1.75"></figure><span><b>Caging in Time</b>1st author, IJRR 2025</span></a>
+   <a href="https://arxiv.org/abs/2603.18336"><figure data-v="ab_mani" data-r="1.75"></figure><span><b>ManiDreams</b>1st author, IROS 2026</span></a>
+   <a href="https://arxiv.org/abs/2606.17385"><figure data-v="ab_ego" data-r="1.75"></figure><span><b>EgoInfinity</b>Data from web video</span></a>
+   <a href="https://arxiv.org/abs/2605.09789"><figure data-v="ab_catch" data-r="1.75"></figure><span><b>Reactive catching</b>2nd author, RSS 2026</span></a>
+  </div>
+  <div class="xp"><h3>X posts</h3><div class="posts">
+   <a href="https://x.com/VectorWang2/status/2109844687720697994"><figure data-v="ab_x_taku" data-r="1.95"></figure><span><b>Taku laundry</b>732 likes</span></a>
+   <a href="https://x.com/VectorWang2/status/2031493906873901355"><figure data-v="ab_x_stereo" data-r="1.95"></figure><span><b>Stereo Newton</b>402 likes</span></a>
+   <a href="https://x.com/VectorWang2/status/1917178007749529933"><figure data-v="ab_x_xle" data-r="1.95"></figure><span><b>XLeRobot</b>395 likes</span></a>
+   <a href="https://x.com/VectorWang2/status/1954580221308350879"><figure data-v="ab_x_wrap" data-r="1.95"></figure><span><b>XLeRobot 0.3</b>390 likes</span></a>
+   <a href="https://x.com/VectorWang2/status/2067757349415342145"><figure data-v="ab_x_ego" data-r="1.95"></figure><span><b>EgoInfinity</b>357 likes</span></a>
+  </div></div>
  </div>
- <div class="posts">
-  <a href="https://x.com/VectorWang2/status/2109844687720697994"><img src="media/x_taku.jpg" alt=""><span>Laundry task in web MuJoCo<b>732 likes on X</b></span></a>
-  <a href="https://x.com/VectorWang2/status/2031493906873901355"><img src="media/x_stereo.jpg" alt=""><span>Zero-shot pose, $30 camera<b>404 likes on X</b></span></a>
-  <a href="https://x.com/VectorWang2/status/1917178007749529933"><img src="media/x_xle.jpg" alt=""><span>Introducing XLeRobot<b>396 likes on X</b></span></a>
-  <a href="https://x.com/VectorWang2/status/1954580221308350879"><img src="media/x_wrap.jpg" alt=""><span>XLeRobot 0.3.0 wrap-up<b>390 likes on X</b></span></a>
-  <a href="https://x.com/VectorWang2/status/2067757349415342145"><img src="media/x_ego.jpg" alt=""><span>Introducing EgoInfinity<b>358 likes on X</b></span></a>
+</div></section>
+
+<section class="slide open" id="agents" data-nav><div class="in side sec">
+ <div class="text"><span class="no">1</span><h2>Agentic robotics.</h2></div>
+ <div class="tops">
+  <a href="#lemon"><figure data-v="hero" data-r="1.778"></figure><span><b>Zero-shot real-world deployment with force reasoning</b>A real G2 fetches a lemon</span></a>
+  <a href="#nvidia"><figure data-v="nv_lab" data-r="1.778"></figure><span><b>Multi-robot agentic collaboration</b>Research intern, NVIDIA Seattle Robotics Lab</span></a>
+  <a href="#wetlab"><figure data-v="wet_lab" data-r="1.778"></figure><span><b>Wet-lab application with agentic RL skill composition</b>24 hand skills, in simulation</span></a>
+  <a href="https://agentic-robotics-workshop.github.io"><figure data-v="ws_room" data-r="1.778"></figure><span><b>Agentic Robotics workshop</b>Co-organizer, CoRL 2026</span></a>
  </div>
 </div></section>
 
-<section class="slide open" id="agents" data-nav><div class="in mid">
- <div class="title"><h2 style="font-size:calc(5.8*var(--u))">Agents that run robots.</h2>
- <p class="soft" style="max-width:calc(66*var(--u))">A real AgiBot G2 opens a cabinet and takes out a lemon. A language model picks every motion and repairs what breaks.</p></div>
- <figure class="big" data-v="hero" data-r="1.778"></figure>
+<section class="slide over print run" id="lemon"><div class="gl" data-scene="lemon"></div><div class="in">
+ <h2>A real G2 fetches a lemon.</h2>
+ <p class="soft small film">20× speed, thinking left out. <button type="button" class="go" data-film="film_lemon">Full film, 2:50</button></p>
+ <figure class="rec" data-v="lemon_data" data-r="1.0714"></figure>
+ <ul class="keys"><li><b>It reasons with force.</b>The model reads newtons together with pictures.</li><li><b>Real robot only.</b>No simulation training, no rehearsal in simulation.</li><li><b>No custom harness.</b>Claude Opus 5.6 picks every command itself.</li></ul>
 </div></section>
 
-<section class="slide"><div class="in side">
- <div class="text"><h2>It dropped the lemon. <em>Then picked it off the floor.</em></h2>
-  <p class="soft">No demonstrations and no task-specific training.</p>
- <ul class="facts"><li><span class="n">30:48</span>minutes, start to finish</li><li><span class="n">189</span>commands chosen</li></ul></div>
- <figure data-v="lemon_floor" data-r="1.778">Real robot, with its cameras, depth and joints</figure>
+<section class="slide" id="lemonsteps"><div class="in mid">
+ <div class="heads"><h2>Key moments, with the force it felt.</h2><p class="soft small">Recorded on the robot, 1 to 7× speed</p></div>
+ <div class="six">
+  <figure data-v="lm_open" data-r="1.778"><b>Opens the door.</b> Lever 90°, door 70°.</figure>
+  <figure data-v="lm_lose" data-r="1.778"><b>Loses the lemon.</b> Bumps the cabinet.</figure>
+  <figure data-v="lm_fist" data-r="1.778"><b>Frees a stuck lever.</b> Fist on the door.</figure>
+  <figure data-v="lm_pull" data-r="1.778"><b>Checks the lock.</b> Pulls, nothing moves.</figure>
+  <figure data-v="lm_tries" data-r="1.778"><b>Picks it up.</b> The third try holds.</figure>
+  <figure data-v="lm_desk" data-r="1.778"><b>Sets it down.</b> Feels the desk first.</figure>
+ </div>
 </div></section>
 
-<section class="slide full"><div class="bleed" data-v="nv_lab"></div><div class="in">
+<section class="slide full fit" id="nvidia"><div class="bleed" data-v="nv_lab"></div><div class="in">
  <h2>Autonomous. In one take.</h2>
  <p>When the can ends up on the floor, the mobile arm finds it and puts it back.</p>
  <p class="soft small">Research intern, NVIDIA Seattle Robotics Lab, 2026. Real robots, 20× speed.</p>
 </div></section>
 
-<section class="slide over narrow print"><div class="gl" data-scene="reset"></div><div class="in" style="justify-content:center">
- <h2>Robot collaboration. <em>G1 and XLeKiwi.</em></h2>
- 
- <p>I built XLeKiwi by hand from an IKEA cart, two hub motors and a Panthera arm. <a class="go" href="https://github.com/Vector-Wangel/Zima">Code</a></p>
- <p class="soft small">Animated for this page on the robots' own models.</p>
+<section class="slide"><div class="in">
+ <div class="title"><h2>Multi&#8209;robot agentic collaboration.</h2>
+  <p class="soft">I built XLeKiwi by hand from an IKEA cart, two hub motors and a Panthera arm. <a class="go" href="https://github.com/Vector-Wangel/Zima">Code</a></p></div>
+ <div class="flow"><!--framework--><svg class="wide" viewBox="0 0 1280 540" role="img" aria-label="Agent framework: a user talks to a frontend agent; an orchestrator agent plans, calls skills and memory, a monitor agent triggers in-task recovery, a developer agent writes skills; services connect to several robots"><defs><marker id="wctl" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wctls" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wopt" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wopts" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wsee" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5f9a00" stroke="#5f9a00" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wsees" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5f9a00" stroke="#5f9a00" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wfix" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#d1452c" stroke="#d1452c" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="wfixs" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#d1452c" stroke="#d1452c" stroke-width="1.6" stroke-linejoin="round"/></marker><linearGradient id="whero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a86"/><stop offset="1" stop-color="#00205b"/></linearGradient><clipPath id="wp0"><path d="M14 157V65a16 16 0 0 1 16 -16H250a16 16 0 0 1 16 16V157z"/></clipPath><clipPath id="wp1"><path d="M280 157V65a16 16 0 0 1 16 -16H516a16 16 0 0 1 16 16V157z"/></clipPath><clipPath id="wp2"><path d="M546 157V65a16 16 0 0 1 16 -16H782a16 16 0 0 1 16 16V157z"/></clipPath><clipPath id="wp3"><path d="M838 390V41a16 16 0 0 1 16 -16H1264a16 16 0 0 1 16 16V390z"/></clipPath></defs><text x="2" y="16" style="font-size:20px" class="head" text-anchor="start">Services</text><rect x="0" y="25" width="812" height="232" rx="24" class="panel"/><rect x="9" y="53" width="262" height="204" rx="21" fill="#00205b" opacity="0.022"/><rect x="11.5" y="51.5" width="257.0" height="199.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="14" y="51" width="252" height="194" rx="16" fill="#00205b" opacity="0.05"/><rect x="14" y="49" width="252" height="194" rx="16" class="card"/><image href="media/nvf_nav.jpg" x="14" y="49" width="252" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#wp0)"/><rect x="23" y="124.25" width="72.47" height="24.75" rx="12.375" class="tag"/><text x="59.235" y="141.575" style="font-size:15.51px" class="nm" text-anchor="middle">nvblox</text><text x="29" y="185.0" style="font-size:20px" class="nm" text-anchor="start">Navigation</text><text x="29" y="208.43" style="font-size:16.5px" class="sb" text-anchor="start">cuRobo (A*)</text><text x="29" y="231.86" style="font-size:16.5px" class="sb" text-anchor="start">Nav2</text><rect x="275" y="53" width="262" height="204" rx="21" fill="#00205b" opacity="0.022"/><rect x="277.5" y="51.5" width="257.0" height="199.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="280" y="51" width="252" height="194" rx="16" fill="#00205b" opacity="0.05"/><rect x="280" y="49" width="252" height="194" rx="16" class="card"/><image href="media/nvf_see.jpg" x="280" y="49" width="252" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#wp1)"/><rect x="289" y="124.25" width="63.725" height="24.75" rx="12.375" class="tag"/><text x="320.8625" y="141.575" style="font-size:15.51px" class="nm" text-anchor="middle">Boxer</text><text x="295" y="185.0" style="font-size:20px" class="nm" text-anchor="start">Perception</text><text x="295" y="208.43" style="font-size:16.5px" class="sb" text-anchor="start">SAM 3 / 2</text><text x="295" y="231.86" style="font-size:16.5px" class="sb" text-anchor="start">RTM pose tracker</text><rect x="541" y="53" width="262" height="204" rx="21" fill="#00205b" opacity="0.022"/><rect x="543.5" y="51.5" width="257.0" height="199.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="546" y="51" width="252" height="194" rx="16" fill="#00205b" opacity="0.05"/><rect x="546" y="49" width="252" height="194" rx="16" class="card"/><image href="media/nvf_arm.jpg" x="546" y="49" width="252" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#wp2)"/><rect x="555" y="124.25" width="72.47" height="24.75" rx="12.375" class="tag"/><text x="591.235" y="141.575" style="font-size:15.51px" class="nm" text-anchor="middle">cuRobo</text><text x="561" y="185.0" style="font-size:20px" class="nm" text-anchor="start">Manipulation</text><text x="561" y="208.43" style="font-size:16.5px" class="sb" text-anchor="start">GraspGen</text><rect x="833" y="29" width="452" height="523" rx="21" fill="#00205b" opacity="0.022"/><rect x="835.5" y="27.5" width="447.0" height="518.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="838" y="27" width="442" height="513" rx="16" fill="#00205b" opacity="0.05"/><rect x="838" y="25" width="442" height="513" rx="16" class="card"/><rect x="838" y="25" width="442" height="365" fill="#5893cd" clip-path="url(#wp3)"/><text x="856" y="418.0" style="font-size:20px" class="nm" text-anchor="start">Robots, real and simulated</text><text x="1262" y="418.0" style="font-size:15.5px" class="sb" text-anchor="end">Animated drawing</text><text x="856" y="441.43" style="font-size:16.5px" class="key" text-anchor="start">Sensing</text><text x="930" y="441.43" style="font-size:16.5px" class="sb" text-anchor="start">RGB (depth), VIO, force, …</text><text x="856" y="464.86" style="font-size:16.5px" class="key" text-anchor="start">Control</text><text x="930" y="464.86" style="font-size:16.5px" class="sb" text-anchor="start">Wheel base, WBC / SONIC, arm joints, IK</text><path d="M838 37L411.5 37.0Q406 37 406.0 42.5L406 48" class="ln opt" marker-end="url(#wopt)"/><path d="M798 228L836 228" class="ln opt" marker-end="url(#wopt)"/><text x="178" y="285" style="font-size:20px" class="head" text-anchor="start">Multi-agent deploy harness</text><rect x="176" y="296" width="636" height="242" rx="24" class="panel"/><path d="M476 257L476 307" class="ln opt" marker-end="url(#wopt)"/><path d="M702 257L702 307" class="ln ctl" marker-end="url(#wctl)"/><path d="M702 257L702 307" class="run ctl" style="--l:-50px;stroke-dasharray:18 90;animation-delay:2.7s"/><path d="M76 469L76 428" class="ln ctl" marker-end="url(#wctl)" marker-start="url(#wctls)"/><path d="M76 469L76 428" class="run ctl" style="--l:-41px;stroke-dasharray:18 81;animation-delay:0s"/><path d="M152 399L187 399" class="ln ctl" marker-end="url(#wctl)"/><path d="M152 399L187 399" class="run ctl" style="--l:-35px;stroke-dasharray:18 75;animation-delay:0.7s"/><path d="M344 335L391 335" class="ln ctl" marker-end="url(#wctl)"/><path d="M346 399L391 399" class="ln ctl" marker-end="url(#wctl)" marker-start="url(#wctls)"/><path d="M346 399L391 399" class="run ctl" style="--l:-45px;stroke-dasharray:18 85;animation-delay:1.4s"/><path d="M560 335L603 335" class="ln opt" marker-end="url(#wopt)"/><path d="M560 399L603 399" class="ln ctl" marker-end="url(#wctl)"/><path d="M560 399L603 399" class="run ctl" style="--l:-43px;stroke-dasharray:18 83;animation-delay:2.1s"/><path d="M858 497L802 497" class="ln see" marker-end="url(#wsee)"/><path d="M858 497L802 497" class="run see" style="--l:-56px;stroke-dasharray:18 96;animation-delay:3.5s"/><path d="M604 497L562 497" class="ln see" marker-end="url(#wsee)"/><path d="M604 497L562 497" class="run see" style="--l:-42px;stroke-dasharray:18 82;animation-delay:4.6s"/><path d="M392 497L346 497" class="ln see" marker-end="url(#wsee)"/><path d="M392 497L346 497" class="run see" style="--l:-46px;stroke-dasharray:18 86;animation-delay:5.3s"/><path d="M702 470L702.0 459.0Q702 448 691.0 448.0L346 448" class="ln fix" marker-end="url(#wfix)"/><path d="M702 470L702.0 459.0Q702 448 691.0 448.0L346 448" class="run fix" style="--l:-378px;stroke-dasharray:18 418;animation-delay:6.1s"/><rect x="-5" y="376" width="162" height="64" rx="21" fill="#00205b" opacity="0.022"/><rect x="-2.5" y="374.5" width="157.0" height="59.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="0" y="374" width="152" height="54" rx="16" fill="#00205b" opacity="0.05"/><rect x="0" y="372" width="152" height="54" rx="16" class="agent"/><circle cx="31.0" cy="399.0" r="18.0" class="badge agent"/><g transform="translate(20.560000000000002 388.56) scale(0.870)" class="ic agent"><path d="M6.5 4.8h11a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6h-6.2l-4.2 3.4v-3.4h-.6a2.6 2.6 0 0 1-2.6-2.6V7.400a2.6 2.6 0 0 1 2.6-2.600z"/></g><text x="60.0" y="396.83" style="font-size:19.5px" class="nm agent" text-anchor="start">Frontend</text><text x="60.0" y="416.36" style="font-size:15.5px" class="sb agent" text-anchor="start">agent</text><rect x="-5" y="474" width="162" height="64" rx="21" fill="#00205b" opacity="0.022"/><rect x="-2.5" y="472.5" width="157.0" height="59.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="0" y="472" width="152" height="54" rx="16" fill="#00205b" opacity="0.05"/><rect x="0" y="470" width="152" height="54" rx="16" class="user"/><circle cx="31.0" cy="497.0" r="18.0" class="badge user"/><g transform="translate(20.560000000000002 486.56) scale(0.870)" class="ic user"><circle cx="12" cy="8" r="3.7"/><path d="M4.8 20c.8-4 3.6-6 7.2-6s6.4 2 7.2 6"/></g><text x="60.0" y="503.825" style="font-size:19.5px" class="nm user" text-anchor="start">User</text><rect x="183" y="312" width="166" height="226" rx="21" fill="#00205b" opacity="0.022"/><rect x="185.5" y="310.5" width="161.0" height="221.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="188" y="310" width="156" height="216" rx="16" fill="#00205b" opacity="0.05"/><rect x="188" y="308" width="156" height="216" rx="16" class="hero" style="fill:url(#whero)"/><circle cx="266.0" cy="389.7375" r="26.099999999999998" class="badge hero"/><g transform="translate(250.862 374.59950000000003) scale(1.261)" class="ic hero"><circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="4" r="1.9"/><circle cx="19.3" cy="16.3" r="1.9"/><circle cx="4.7" cy="16.3" r="1.9"/><path d="M12 8.900V5.900M14.7 13.600l3 1.700M9.3 13.600l-3 1.7"/></g><text x="266.0" y="448.84749999999997" style="font-size:23.009999999999998px" class="nm hero" text-anchor="middle">Orchestrator</text><text x="266.0" y="470.22249999999997" style="font-size:15.5px" class="sb hero" text-anchor="middle">agent</text><rect x="387" y="312" width="178" height="64" rx="21" fill="#00205b" opacity="0.022"/><rect x="389.5" y="310.5" width="173.0" height="59.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="392" y="310" width="168" height="54" rx="16" fill="#00205b" opacity="0.05"/><rect x="392" y="308" width="168" height="54" rx="16" class="agent"/><circle cx="423.0" cy="335.0" r="18.0" class="badge agent"/><g transform="translate(412.56 324.56) scale(0.870)" class="ic agent"><path d="M8 7.200L3.4 12 8 16.800M16 7.200l4.6 4.8-4.6 4.800M13.7 5l-3.4 14"/></g><text x="452.0" y="332.83" style="font-size:19.5px" class="nm agent" text-anchor="start">Developer</text><text x="452.0" y="352.36" style="font-size:15.5px" class="sb agent" text-anchor="start">agent</text><rect x="387" y="376" width="178" height="64" rx="21" fill="#00205b" opacity="0.022"/><rect x="389.5" y="374.5" width="173.0" height="59.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="392" y="374" width="168" height="54" rx="16" fill="#00205b" opacity="0.05"/><rect x="392" y="372" width="168" height="54" rx="16" class="thing"/><circle cx="423.0" cy="399.0" r="18.0" class="badge thing"/><g transform="translate(412.56 388.56) scale(0.870)" class="ic thing"><circle cx="5.4" cy="12" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M7.5 11l8.4-4M7.5 13l8.4 4"/></g><text x="452.0" y="396.83" style="font-size:19.5px" class="nm thing" text-anchor="start">Plan</text><text x="452.0" y="416.36" style="font-size:15.5px" class="sb thing" text-anchor="start">loop or graph</text><rect x="387" y="474" width="178" height="64" rx="21" fill="#00205b" opacity="0.022"/><rect x="389.5" y="472.5" width="173.0" height="59.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="392" y="472" width="168" height="54" rx="16" fill="#00205b" opacity="0.05"/><rect x="392" y="470" width="168" height="54" rx="16" class="thing"/><circle cx="423.0" cy="497.0" r="18.0" class="badge thing"/><g transform="translate(412.56 486.56) scale(0.870)" class="ic thing"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.800s7-1.3 7-2.800V6M5 12c0 1.5 3.1 2.8 7 2.800s7-1.3 7-2.8"/></g><text x="452.0" y="503.825" style="font-size:19.5px" class="nm thing" text-anchor="start">Memory</text><rect x="599" y="312" width="206" height="128" rx="21" fill="#00205b" opacity="0.022"/><rect x="601.5" y="310.5" width="201.0" height="123.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="604" y="310" width="196" height="118" rx="16" fill="#00205b" opacity="0.05"/><rect x="604" y="308" width="196" height="118" rx="16" class="thing"/><circle cx="702.0" cy="350.8125" r="18.0" class="badge thing"/><g transform="translate(691.56 340.3725) scale(0.870)" class="ic thing"><rect x="4" y="4" width="6.6" height="6.6" rx="1.9"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.9"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.9"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.9"/></g><text x="702.0" y="399.2875" style="font-size:20.475px" class="nm thing" text-anchor="middle">Skills</text><rect x="599" y="474" width="206" height="64" rx="21" fill="#00205b" opacity="0.022"/><rect x="601.5" y="472.5" width="201.0" height="59.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="604" y="472" width="196" height="54" rx="16" fill="#00205b" opacity="0.05"/><rect x="604" y="470" width="196" height="54" rx="16" class="agent"/><circle cx="635.0" cy="497.0" r="18.0" class="badge agent"/><g transform="translate(624.56 486.56) scale(0.870)" class="ic agent"><path d="M2.6 12S6 5.9 12 5.9 21.4 12 21.4 12 18 18.1 12 18.1 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.8"/></g><text x="664.0" y="494.83" style="font-size:19.5px" class="nm agent" text-anchor="start">Monitor</text><text x="664.0" y="514.36" style="font-size:15.5px" class="sb agent" text-anchor="start">agent</text><rect x="400.0" y="434.0" width="152" height="28" rx="14.0" class="pill fix"/><text x="476" y="453.6" style="font-size:16px" class="pt fix" text-anchor="middle">In-task recovery</text><rect x="858.0" y="481.0" width="402" height="36" rx="18.0" class="pill see"/><text x="1059" y="504.775" style="font-size:16.5px" class="pt see" text-anchor="middle">RGB-D stream, joint info, services</text></svg><svg class="tall" viewBox="0 0 640 1286" role="img" aria-label="Agent framework: a user talks to a frontend agent; an orchestrator agent plans, calls skills and memory, a monitor agent triggers in-task recovery, a developer agent writes skills; services connect to several robots"><defs><marker id="tctl" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="tctls" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="topt" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="topts" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5b7aa6" stroke="#5b7aa6" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="tsee" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5f9a00" stroke="#5f9a00" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="tsees" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#5f9a00" stroke="#5f9a00" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="tfix" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#d1452c" stroke="#d1452c" stroke-width="1.6" stroke-linejoin="round"/></marker><marker id="tfixs" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.2 1.400L8.4 5L1.2 8.600z" fill="#d1452c" stroke="#d1452c" stroke-width="1.6" stroke-linejoin="round"/></marker><linearGradient id="thero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a86"/><stop offset="1" stop-color="#00205b"/></linearGradient><clipPath id="tp0"><path d="M14 692V610a16 16 0 0 1 16 -16H194a16 16 0 0 1 16 16V692z"/></clipPath><clipPath id="tp1"><path d="M222 692V610a16 16 0 0 1 16 -16H402a16 16 0 0 1 16 16V692z"/></clipPath><clipPath id="tp2"><path d="M430 692V610a16 16 0 0 1 16 -16H610a16 16 0 0 1 16 16V692z"/></clipPath><clipPath id="tp3"><path d="M14 1162V838a16 16 0 0 1 16 -16H610a16 16 0 0 1 16 16V1162z"/></clipPath></defs><path d="M192 32L376 32" class="ln ctl" marker-end="url(#tctl)" marker-start="url(#tctls)"/><path d="M192 32L376 32" class="run ctl" style="--l:-184px;stroke-dasharray:18 224;animation-delay:0s"/><path d="M510 64L510 123" class="ln ctl" marker-end="url(#tctl)"/><path d="M510 64L510 123" class="run ctl" style="--l:-59px;stroke-dasharray:18 99;animation-delay:0.7s"/><text x="2" y="96" style="font-size:25px" class="head" text-anchor="start">Multi-agent deploy harness</text><rect x="0" y="108" width="640" height="388" rx="26" class="panel"/><rect x="-5" y="4" width="200" height="74" rx="21" fill="#00205b" opacity="0.022"/><rect x="-2.5" y="2.5" width="195.0" height="69.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="0" y="2" width="190" height="64" rx="16" fill="#00205b" opacity="0.05"/><rect x="0" y="0" width="190" height="64" rx="16" class="user"/><circle cx="33.0" cy="32.0" r="20.0" class="badge user"/><g transform="translate(21.4 20.4) scale(0.967)" class="ic user"><circle cx="12" cy="8" r="3.7"/><path d="M4.8 20c.8-4 3.6-6 7.2-6s6.4 2 7.2 6"/></g><text x="64.0" y="40.75" style="font-size:25px" class="nm user" text-anchor="start">User</text><rect x="373" y="4" width="272" height="74" rx="21" fill="#00205b" opacity="0.022"/><rect x="375.5" y="2.5" width="267.0" height="69.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="378" y="2" width="262" height="64" rx="16" fill="#00205b" opacity="0.05"/><rect x="378" y="0" width="262" height="64" rx="16" class="agent"/><circle cx="411.0" cy="32.0" r="20.0" class="badge agent"/><g transform="translate(399.4 20.4) scale(0.967)" class="ic agent"><path d="M6.5 4.8h11a2.6 2.6 0 0 1 2.6 2.6v6.2a2.6 2.6 0 0 1-2.6 2.6h-6.2l-4.2 3.4v-3.4h-.6a2.6 2.6 0 0 1-2.6-2.6V7.400a2.6 2.6 0 0 1 2.6-2.600z"/></g><text x="442.0" y="29.2" style="font-size:25px" class="nm agent" text-anchor="start">Frontend</text><text x="442.0" y="54.400000000000006" style="font-size:20px" class="sb agent" text-anchor="start">agent</text><path d="M106 204L106 251" class="ln ctl" marker-end="url(#tctl)"/><path d="M281 206L281 251" class="ln ctl" marker-end="url(#tctl)" marker-start="url(#tctls)"/><path d="M281 206L281 251" class="run ctl" style="--l:-45px;stroke-dasharray:18 85;animation-delay:1.4s"/><path d="M106 366L106 411" class="ln opt" marker-end="url(#topt)"/><path d="M281 366L281 411" class="ln ctl" marker-end="url(#tctl)"/><path d="M281 366L281 411" class="run ctl" style="--l:-45px;stroke-dasharray:18 85;animation-delay:2.1s"/><path d="M541 412L541 368" class="ln see" marker-end="url(#tsee)"/><path d="M541 412L541 368" class="run see" style="--l:-44px;stroke-dasharray:18 84;animation-delay:4.6s"/><path d="M541 252L541 206" class="ln see" marker-end="url(#tsee)"/><path d="M541 252L541 206" class="run see" style="--l:-46px;stroke-dasharray:18 86;animation-delay:5.3s"/><path d="M418 412L418 206" class="ln fix" marker-end="url(#tfix)"/><path d="M418 412L418 206" class="run fix" style="--l:-206px;stroke-dasharray:18 246;animation-delay:6.1s"/><path d="M190 580L190 482" class="ln ctl" marker-end="url(#tctl)"/><path d="M190 580L190 482" class="run ctl" style="--l:-98px;stroke-dasharray:18 138;animation-delay:2.7s"/><path d="M510 580L510 482" class="ln see" marker-end="url(#tsee)"/><path d="M510 580L510 482" class="run see" style="--l:-98px;stroke-dasharray:18 138;animation-delay:3.5s"/><path d="M12 580L12.0 314.5Q12 309 17.5 309.0L23 309" class="ln opt" marker-end="url(#topt)"/><rect x="19" y="128" width="602" height="90" rx="21" fill="#00205b" opacity="0.022"/><rect x="21.5" y="126.5" width="597.0" height="85.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="24" y="126" width="592" height="80" rx="16" fill="#00205b" opacity="0.05"/><rect x="24" y="124" width="592" height="80" rx="16" class="hero" style="fill:url(#thero)"/><circle cx="66.0" cy="164.0" r="29.0" class="badge hero"/><g transform="translate(49.18 147.18) scale(1.402)" class="ic hero"><circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="4" r="1.9"/><circle cx="19.3" cy="16.3" r="1.9"/><circle cx="4.7" cy="16.3" r="1.9"/><path d="M12 8.900V5.900M14.7 13.600l3 1.700M9.3 13.600l-3 1.7"/></g><text x="106.0" y="161.2" style="font-size:25px" class="nm hero" text-anchor="start">Orchestrator</text><text x="106.0" y="186.4" style="font-size:20px" class="sb hero" text-anchor="start">agent</text><rect x="19" y="256" width="174" height="124" rx="21" fill="#00205b" opacity="0.022"/><rect x="21.5" y="254.5" width="169.0" height="119.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="24" y="254" width="164" height="114" rx="16" fill="#00205b" opacity="0.05"/><rect x="24" y="252" width="164" height="114" rx="16" class="agent"/><circle cx="106.0" cy="276.375" r="20.0" class="badge agent"/><g transform="translate(94.4 264.775) scale(0.967)" class="ic agent"><path d="M8 7.200L3.4 12 8 16.800M16 7.200l4.6 4.8-4.6 4.800M13.7 5l-3.4 14"/></g><text x="106.0" y="332.625" style="font-size:26.25px" class="nm agent" text-anchor="middle">Developer</text><text x="106.0" y="359.625" style="font-size:20px" class="sb agent" text-anchor="middle">agent</text><rect x="195" y="256" width="174" height="124" rx="21" fill="#00205b" opacity="0.022"/><rect x="197.5" y="254.5" width="169.0" height="119.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="200" y="254" width="164" height="114" rx="16" fill="#00205b" opacity="0.05"/><rect x="200" y="252" width="164" height="114" rx="16" class="thing"/><circle cx="282.0" cy="276.375" r="20.0" class="badge thing"/><g transform="translate(270.4 264.775) scale(0.967)" class="ic thing"><circle cx="5.4" cy="12" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M7.5 11l8.4-4M7.5 13l8.4 4"/></g><text x="282.0" y="332.625" style="font-size:26.25px" class="nm thing" text-anchor="middle">Plan</text><text x="282.0" y="359.625" style="font-size:20px" class="sb thing" text-anchor="middle">loop or graph</text><rect x="467" y="256" width="154" height="124" rx="21" fill="#00205b" opacity="0.022"/><rect x="469.5" y="254.5" width="149.0" height="119.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="472" y="254" width="144" height="114" rx="16" fill="#00205b" opacity="0.05"/><rect x="472" y="252" width="144" height="114" rx="16" class="thing"/><circle cx="544.0" cy="289.375" r="20.0" class="badge thing"/><g transform="translate(532.4 277.775) scale(0.967)" class="ic thing"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.800s7-1.3 7-2.800V6M5 12c0 1.5 3.1 2.8 7 2.800s7-1.3 7-2.8"/></g><text x="544.0" y="345.625" style="font-size:26.25px" class="nm thing" text-anchor="middle">Memory</text><rect x="19" y="416" width="350" height="78" rx="21" fill="#00205b" opacity="0.022"/><rect x="21.5" y="414.5" width="345.0" height="73.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="24" y="414" width="340" height="68" rx="16" fill="#00205b" opacity="0.05"/><rect x="24" y="412" width="340" height="68" rx="16" class="thing"/><circle cx="57.0" cy="446.0" r="20.0" class="badge thing"/><g transform="translate(45.4 434.4) scale(0.967)" class="ic thing"><rect x="4" y="4" width="6.6" height="6.6" rx="1.9"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.9"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.9"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.9"/></g><text x="88.0" y="454.75" style="font-size:25px" class="nm thing" text-anchor="start">Skills</text><rect x="383" y="416" width="238" height="78" rx="21" fill="#00205b" opacity="0.022"/><rect x="385.5" y="414.5" width="233.0" height="73.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="388" y="414" width="228" height="68" rx="16" fill="#00205b" opacity="0.05"/><rect x="388" y="412" width="228" height="68" rx="16" class="agent"/><circle cx="421.0" cy="446.0" r="20.0" class="badge agent"/><g transform="translate(409.4 434.4) scale(0.967)" class="ic agent"><path d="M2.6 12S6 5.9 12 5.9 21.4 12 21.4 12 18 18.1 12 18.1 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.8"/></g><text x="452.0" y="443.2" style="font-size:25px" class="nm agent" text-anchor="start">Monitor</text><text x="452.0" y="468.4" style="font-size:20px" class="sb agent" text-anchor="start">agent</text><rect x="370.0" y="280.0" width="96" height="58" rx="18" class="pill fix"/><text x="418" y="303.5" style="font-size:20px" class="pt fix" text-anchor="middle">In-task</text><text x="418" y="328.5" style="font-size:20px" class="pt fix" text-anchor="middle">recovery</text><rect x="326.0" y="511.0" width="312" height="40" rx="18" class="pill see"/><text x="482" y="537.475" style="font-size:18.5px" class="pt see" text-anchor="middle">RGB-D stream, joint info, services</text><text x="26" y="566" style="font-size:25px" class="head" text-anchor="start">Services</text><rect x="0" y="580" width="640" height="704" rx="26" class="panel"/><path d="M320 822L320 794" class="ln opt" marker-end="url(#topt)"/><path d="M525 792L525 820" class="ln opt" marker-end="url(#topt)"/><rect x="9" y="598" width="206" height="208" rx="21" fill="#00205b" opacity="0.022"/><rect x="11.5" y="596.5" width="201.0" height="203.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="14" y="596" width="196" height="198" rx="16" fill="#00205b" opacity="0.05"/><rect x="14" y="594" width="196" height="198" rx="16" class="card"/><image href="media/nvf_nav.jpg" x="14" y="594" width="196" height="98" preserveAspectRatio="xMidYMid slice" clip-path="url(#tp0)"/><rect x="23" y="654.0" width="83.6" height="30.0" rx="15.0" class="tag"/><text x="64.8" y="675.0" style="font-size:18.799999999999997px" class="nm" text-anchor="middle">nvblox</text><text x="29" y="724.9" style="font-size:23.5px" class="nm" text-anchor="start">Navigation</text><text x="29" y="753.3" style="font-size:20px" class="sb" text-anchor="start">cuRobo (A*)</text><text x="29" y="781.6999999999999" style="font-size:20px" class="sb" text-anchor="start">Nav2</text><rect x="217" y="598" width="206" height="208" rx="21" fill="#00205b" opacity="0.022"/><rect x="219.5" y="596.5" width="201.0" height="203.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="222" y="596" width="196" height="198" rx="16" fill="#00205b" opacity="0.05"/><rect x="222" y="594" width="196" height="198" rx="16" class="card"/><image href="media/nvf_see.jpg" x="222" y="594" width="196" height="98" preserveAspectRatio="xMidYMid slice" clip-path="url(#tp1)"/><rect x="231" y="654.0" width="73.0" height="30.0" rx="15.0" class="tag"/><text x="267.5" y="675.0" style="font-size:18.799999999999997px" class="nm" text-anchor="middle">Boxer</text><text x="237" y="724.9" style="font-size:23.5px" class="nm" text-anchor="start">Perception</text><text x="237" y="753.3" style="font-size:20px" class="sb" text-anchor="start">SAM 3 / 2</text><text x="237" y="781.6999999999999" style="font-size:20px" class="sb" text-anchor="start">RTM pose tracker</text><rect x="425" y="598" width="206" height="208" rx="21" fill="#00205b" opacity="0.022"/><rect x="427.5" y="596.5" width="201.0" height="203.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="430" y="596" width="196" height="198" rx="16" fill="#00205b" opacity="0.05"/><rect x="430" y="594" width="196" height="198" rx="16" class="card"/><image href="media/nvf_arm.jpg" x="430" y="594" width="196" height="98" preserveAspectRatio="xMidYMid slice" clip-path="url(#tp2)"/><rect x="439" y="654.0" width="83.6" height="30.0" rx="15.0" class="tag"/><text x="480.8" y="675.0" style="font-size:18.799999999999997px" class="nm" text-anchor="middle">cuRobo</text><text x="445" y="724.9" style="font-size:23.5px" class="nm" text-anchor="start">Manipulation</text><text x="445" y="753.3" style="font-size:20px" class="sb" text-anchor="start">GraspGen</text><rect x="9" y="826" width="622" height="458" rx="21" fill="#00205b" opacity="0.022"/><rect x="11.5" y="824.5" width="617.0" height="453.0" rx="18.5" fill="#00205b" opacity="0.03"/><rect x="14" y="824" width="612" height="448" rx="16" fill="#00205b" opacity="0.05"/><rect x="14" y="822" width="612" height="448" rx="16" class="card"/><rect x="14" y="822" width="612" height="340" fill="#5893cd" clip-path="url(#tp3)"/><text x="32" y="1194.9" style="font-size:23.5px" class="nm" text-anchor="start">Robots, real and simulated</text><text x="608" y="1194.9" style="font-size:20px" class="sb" text-anchor="end">Animated drawing</text><text x="32" y="1223.3000000000002" style="font-size:20px" class="key" text-anchor="start">Sensing</text><text x="120" y="1223.3000000000002" style="font-size:20px" class="sb" text-anchor="start">RGB (depth), VIO, force, …</text><text x="32" y="1251.7" style="font-size:20px" class="key" text-anchor="start">Control</text><text x="120" y="1251.7" style="font-size:20px" class="sb" text-anchor="start">Wheel base, WBC / SONIC, arm joints, IK</text></svg><!--/framework--><div class="gl paper" data-scene="reset"></div></div>
 </div></section>
 
-<section class="slide"><div class="in side">
- <div class="text"><h2>One agent system. <em>Several robots.</em></h2>
- <div class="layers">
-  <div><b>Agents</b>Frontend, orchestrator, developer, monitor</div>
-  <div><b>Skills and memory</b>Plans are graphs of skills</div>
-  <div><b>Services</b>Navigation, perception, manipulation</div>
-  <div><b>Robots</b>Several at once, real and simulated</div>
- </div>
- <p class="soft">Skills improve in a loop that the agent runs.</p></div>
- <figure data-v="nv_reset" data-r="1.4286">Two robots reset the scene by themselves, 16× speed</figure>
-</div></section>
-
-<section class="slide"><div class="in side">
+<section class="slide" id="wetlab"><div class="in side">
  <div class="text"><h2>One sentence in. <em>A wet-lab protocol out.</em></h2>
   <p>The agent plans the protocol and trains its skills. It rehearses on 32 possible instances of the object, a DRIS, before it acts.</p>
  <p class="soft">G2 with five&#8209;finger hands, in simulation.</p>
@@ -276,7 +341,26 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
  <figure data-v="wet_short" data-r="1.869"></figure>
 </div></section>
 
-<section class="slide"><div class="in">
+<section class="slide open" id="simulation" data-nav><div class="in side sec">
+ <div class="text"><span class="no">2</span><h2>Simulation.</h2></div>
+ <div class="tops">
+  <a href="#twin"><figure data-v="g2_cart" data-r="1.778"></figure><span><b>A twin of our lab</b>It speaks the G2&#8217;s own software interface</span></a>
+  <a href="#taku"><figure data-v="taku_fold" data-r="1.778"></figure><span><b>Dyna&#8217;s Taku</b>Laundry and hotel beds, rebuilt from public material</span></a>
+  <a href="#twin"><figure data-v="xsim_fridge" data-r="1.778"></figure><span><b>XLeRobot Sim</b>21 household tasks in a browser tab</span></a>
+  <a href="https://github.com/Vector-Wangel/Fast-FoundationStereoPhysics"><figure data-v="ffs_push" data-r="1.778"></figure><span><b>Stereo Newton</b>Live physics prediction from a stereo camera</span></a>
+ </div>
+</div></section>
+
+<section class="slide" id="twin"><div class="in">
+ <div class="title"><h2>New tasks start in simulation.</h2><p class="soft">All three clips are simulation.</p></div>
+ <div class="mosaic">
+  <figure data-v="g2_charge_see" data-r="1.778">The G2 plugs in its own charging cable</figure>
+  <div><figure data-v="g2_tidy" data-r="1.81">Three chores in one run, 8× speed</figure>
+  <figure data-v="xsim_fridge" data-r="1.81">XLeRobot Sim: 21 household tasks</figure></div>
+ </div>
+</div></section>
+
+<section class="slide" id="taku"><div class="in">
  <div class="title"><h2>Towels in the laundry. <em>Beds in the hotel.</em></h2><p class="soft">Dyna's Taku, rebuilt in simulation from public material. A personal project with DYNA's permission.</p></div>
  <div class="row">
   <figure data-v="taku_fold" data-r="1.778">Folding a towel and stacking it</figure>
@@ -284,17 +368,18 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
  </div>
 </div></section>
 
-<section class="slide" id="simulation" data-nav><div class="in">
- <div class="title"><h2>New tasks start in simulation.</h2><p class="soft">All three clips are simulation.</p></div>
- <div class="mosaic">
-  <figure data-v="g2_charge_see" data-r="1.778">The G2 plugs in its own charging cable</figure>
-  <div><figure data-v="g2_tidy" data-r="1.778">Three chores in one run, 8× speed</figure>
-  <figure data-v="xsim_fridge" data-r="1.778">XLeRobot Sim: 21 household tasks in a browser tab</figure></div>
+<section class="slide open" id="uncertainty" data-nav><div class="in side sec">
+ <div class="text"><span class="no">3</span><h2>Manipulation under uncertainty.</h2></div>
+ <div class="tops">
+  <a href="#caging"><figure data-v="cage_slope" data-r="1.778" style="--pos:100% 50%"></figure><span><b>Caging in Time</b>A cage over time. First author, IJRR 2025.</span></a>
+  <a href="#after"><figure data-v="cid_toss" data-r="1.778"></figure><span><b>Caging in Dreams</b>The cage inside a learned world model</span></a>
+  <a href="https://rice-robotpi-lab.github.io/ManiDreams/"><figure data-v="mani_scoop" data-r="1.778"></figure><span><b>ManiDreams</b>Open library. First author, IROS 2026.</span></a>
+  <a href="#after"><figure data-v="catch_one" data-r="1.778"></figure><span><b>Reactive catching with Domain&#8209;Randomized Instance Set</b>Straight from simulation. Second author, RSS 2026.</span></a>
  </div>
 </div></section>
 
-<section class="slide print" id="uncertainty" data-nav><div class="in side">
- <div class="text"><h2>Manipulation under uncertainty.</h2>
+<section class="slide print" id="caging"><div class="in side">
+ <div class="text"><h2>One robot can form a cage.</h2>
  <p>Seven robots form a cage. Only one is needed at any moment, so one robot that changes sides in time forms the same cage.</p>
  <p>The outlines are the Potential State Set (PSS): every state the object could be in. A DRIS adds randomized physics, to train policies.</p>
  <p class="soft small">Caging in Time, first author, IJRR 2025. <a class="go" href="https://arxiv.org/abs/2410.16481">Paper</a></p>
@@ -302,7 +387,7 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
  <div class="gl" data-scene="cage" style="--r:1.36"></div>
 </div></section>
 
-<section class="slide"><div class="in">
+<section class="slide" id="after"><div class="in">
  <h2>Pushing without looking, <em>and what came after.</em></h2>
  <div class="mosaic">
   <figure data-v="cage_fig8" data-r="1.778">Top, Caging in Time without any feedback. Bottom, plain open loop. Real robot</figure>
@@ -311,39 +396,44 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
  </div>
 </div></section>
 
-<section class="slide" id="data" data-nav><div class="in">
- <div class="title"><h2>Data from human video.</h2><p class="soft">EgoInfinity lifts web videos into metric 4D hand and object motion. First author, arXiv 2026.</p></div>
- <div class="row">
-  <figure data-v="ego_wall" data-r="1.778"><b class="big">Web video in</b> and 4D motion out.</figure>
-  <figure data-v="ego_replay" data-r="2.2"><b class="big">47 of 50</b> replays succeed on real Franka arms, 2× speed.</figure>
+<section class="slide open" id="data" data-nav><div class="in side sec">
+ <div class="text"><span class="no">4</span><h2>Data engines.</h2></div>
+ <div class="tops">
+  <a class="lead" href="#v2d"><figure data-v="v2d_bg" data-r="2.85"></figure><span><b>NVIDIA Video-to-Data Challenge, CoRL 2026</b>1st of 58 teams</span></a>
+  <a href="#egoinfinity"><figure data-v="ego_wall" data-r="1.778"></figure><span><b>EgoInfinity</b>Robot data from web video</span></a>
+  <a href="#egoinfinity"><figure data-v="robotok_idea" data-r="1.778"></figure><span><b>RoboTok</b>Web search by hand motion, ICLR 2027</span></a>
  </div>
- <p class="soft small">RoboTok then searches the web by motion, not words. Co-author, ICLR 2027.</p>
 </div></section>
 
-<section class="slide"><div class="in side">
+<section class="slide lit" id="v2d"><div class="bleed" data-v="v2d_bg"></div><div class="in">
  <div class="text"><div class="nv"><svg viewBox="0 0 164 30" role="img" aria-label="NVIDIA"><path d="M160.352 24.069v-.449h.288c.157 0 .371.012.371.204 0 .208-.11.245-.296.245h-.363m0 .315h.192l.447.784h.49l-.494-.816c.255-.019.465-.14.465-.484 0-.427-.295-.565-.793-.565h-.721v1.865h.414v-.784m2.098-.146c0-1.095-.851-1.73-1.8-1.73-.955 0-1.805.635-1.805 1.73s.85 1.733 1.805 1.733c.948 0 1.8-.638 1.8-1.733m-.52 0c0 .798-.587 1.334-1.28 1.334v-.006c-.713.006-1.289-.53-1.289-1.328 0-.797.577-1.331 1.289-1.331.694 0 1.28.534 1.28 1.331"/><path d="M96.374 5.707l.002 19.66h5.552V5.707h-5.554zm-43.677-.026v19.686H58.3V10.086l4.37.014c1.437 0 2.43.345 3.123 1.084.879.936 1.237 2.444 1.237 5.205v8.978h5.427V14.49c0-7.763-4.948-8.81-9.789-8.81h-9.97zm52.617.027v19.659h9.006c4.798 0 6.364-.798 8.057-2.587 1.198-1.256 1.971-4.014 1.971-7.027 0-2.763-.655-5.228-1.797-6.763-2.057-2.745-5.02-3.282-9.445-3.282h-7.792zm5.508 4.28h2.387c3.463 0 5.703 1.556 5.703 5.591 0 4.037-2.24 5.592-5.703 5.592h-2.387V9.989zm-22.453-4.28l-4.634 15.58-4.44-15.579-5.993-.001 6.34 19.659h8.003l6.391-19.659H88.37zm38.563 19.659h5.553V5.709l-5.555-.001.002 19.659zm15.564-19.652l-7.753 19.645h5.475l1.227-3.472h9.175l1.161 3.472h5.944l-7.812-19.646-7.417.001zM146.1 9.3l3.364 9.204h-6.833l3.47-9.204z"/><path fill="#76b900" d="M16.889 8.985V6.28c.262-.02.528-.033.798-.042 7.4-.232 12.255 6.359 12.255 6.359s-5.244 7.282-10.866 7.282a6.82 6.82 0 01-2.187-.35v-8.204c2.88.348 3.46 1.62 5.192 4.508l3.852-3.248s-2.812-3.688-7.552-3.688c-.515 0-1.008.036-1.492.088zm0-8.938V4.09c.265-.021.531-.038.798-.048 10.29-.346 16.995 8.44 16.995 8.44s-7.7 9.364-15.723 9.364c-.735 0-1.424-.068-2.07-.183v2.498c.553.07 1.126.112 1.724.112 7.465 0 12.864-3.812 18.092-8.325.867.694 4.416 2.383 5.145 3.123-4.971 4.16-16.555 7.515-23.123 7.515a18.89 18.89 0 01-1.838-.096V30h28.375V.047H16.89zm0 19.482v2.133c-6.905-1.23-8.822-8.408-8.822-8.408s3.316-3.674 8.822-4.269v2.34l-.011-.001c-2.89-.347-5.147 2.353-5.147 2.353s1.265 4.544 5.158 5.852zM4.625 12.943s4.092-6.04 12.264-6.663V4.088C7.838 4.815 0 12.48 0 12.48s4.439 12.833 16.889 14.008V24.16C7.753 23.011 4.625 12.943 4.625 12.943z"/></svg><span>V2D Challenge</span></div>
  <div class="first"><h2 style="font-size:calc(9.5*var(--u))">1st</h2><b class="won">Track 1 winner</b></div>
  <h3>of 58 teams, Video‑to‑Data Challenge, CoRL 2026</h3>
  <p>One ordinary video in. The person's body and the object's pose in every frame out, in meters.</p>
- <p class="soft">No depth, calibration or object model. <a class="go" href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/#winners">Winners page</a></p></div>
- <figure data-v="v2d_compare" data-r="1.778">Our result, then next to the baseline, CARI4D</figure>
+ <p class="soft">No depth, calibration or object model. Shown: our results on the Track 1 videos. <a class="go" href="https://nvidia-isaac.github.io/video_to_data/v2d_challenge/#winners">Winners page</a></p></div>
 </div></section>
 
-<section class="slide print" id="xlerobot" data-nav><div class="in">
- <h2>XLeRobot. An open home robot.</h2>
- <div class="row pair">
-  <div class="fig" style="--r:1.513"><img class="poster" src="media/xle_poster.jpg" alt="XLeRobot poster: photos of the robot, $660 and four hours of assembly"><p class="cap"><a class="go" href="https://github.com/Vector-Wangel/XLeRobot">Code</a> <a class="go" href="https://xlerobot.readthedocs.io/en/latest/">Docs</a></p></div>
-  <div class="fig" style="--r:1.513"><div class="gl" data-scene="cat"></div><p class="cap">Move the pointer, or touch, to play with the cat</p></div>
+<section class="slide" id="egoinfinity"><div class="in">
+ <div class="title"><h2>EgoInfinity. Data&nbsp;from web&nbsp;video.</h2><p class="soft">It lifts web videos into metric 4D hand and object motion.</p></div>
+ <div class="row apart">
+  <figure data-v="ego_wall" data-r="1.778"><b class="big">Web video in</b> and 4D motion out.</figure>
+  <figure data-v="ego_replay" data-p="ego_replay_p" data-pr=".972" data-r="2.2"><b class="big">47 of 50</b> replays succeed on real Franka arms, 2× speed.</figure>
  </div>
- <div class="row pair low"><ul class="facts"><li><span class="n">6.0k</span>GitHub stars</li><li><span class="n">27</span>contributors</li><li><span class="n">34</span>community projects</li><li><span class="n">10</span>papers using it</li></ul><p class="soft small">Stars as of December 2026, the rest October 2026.</p></div>
+ <p class="soft small">RoboTok then searches the web by motion, not words. ICLR 2027.</p>
 </div></section>
 
-<section class="slide print"><div class="in">
+<section class="slide open over" id="xlerobot" data-nav><div class="gl" data-scene="cat"></div><div class="in" style="justify-content:center">
+ <div class="title num"><span class="no">5</span><h2 style="--k:4.15">XLeRobot. <em>A $660 open&#8209;source home robot.</em></h2></div>
+ <div class="sixty"><img class="poster" style="--r:1.513" src="media/xle_poster.jpg" alt="XLeRobot poster: photos of the robot, $660 and four hours of assembly"></div>
+ <div class="row line"><ul class="facts"><li><span class="n">6.0k</span>GitHub stars</li><li><span class="n">27</span>contributors</li><li><span class="n">34</span>community projects</li><li><span class="n">10</span>papers citing it</li></ul><p class="cap"><a class="go" href="https://github.com/Vector-Wangel/XLeRobot">Code</a> <a class="go" href="https://xlerobot.readthedocs.io/en/latest/">Docs</a></p></div>
+</div></section>
+
+<section class="slide print" id="fullstack"><div class="in">
  <div class="work">
   <h2>Full-stack developer.</h2>
   <div class="hub"><div class="gl" data-scene="parts"></div></div>
   <div class="kit">
-   <div class="wide"><img class="poster" src="media/xle_kit.jpg" alt="3D-printed parts of XLeRobot laid out, and its wiring diagram" style="--r:3.6"><p class="cap">Mechanics and electronics</p></div>
+   <div class="wide"><button type="button" class="zoom" data-big="media/xle_kit_p.jpg"><img class="poster" src="media/xle_kit.jpg" alt="3D-printed parts of XLeRobot laid out, and its wiring diagram" style="--r:3.6"></button><p class="cap">Mechanics and electronics</p></div>
    <figure data-v="stack_mw" data-r="1.78">Teleoperation</figure>
    <figure data-v="stack_rl" data-r="1.78">RL, sim to real</figure>
    <figure data-v="stack_learn" data-r="1.78">VLA, π0.5</figure>
@@ -365,7 +455,7 @@ dialog button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 20
 <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button type="button" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
-<dialog id="film" aria-label="Film"><video controls playsinline></video><button type="button">Close</button></dialog>
+<dialog id="film" aria-label="Film"><video controls playsinline></video><img alt=""><button type="button">Close</button></dialog>
 
 <script src="3d/scenes.js" defer></script>
 <script>
@@ -384,33 +474,39 @@ const file = name => `media/${wide.matches ? '' : 'm/'}${name}.mp4`, big = url =
 const viaMemory = v => { if (v.mem || !v.url) return; const url = v.url; v.mem = true; read(url).then(u => { if (v.url !== url) return; v.src = u; if (v === player || v.seen && !v.held) v.play().catch(() => {}); }).catch(() => { if (v.url === url && url.includes('/m/')) { load(v, big(url)); if (v.seen) v.play().catch(() => {}); } }); };
 const load = (v, url) => { v.url = url; v.mem = false; v.onerror = () => { if (v.error) viaMemory(v); }; if (whole) { v.removeAttribute('src'); viaMemory(v); } else v.src = url; };
 const start = v => { v.late = 0; if (!v.seen || v.held) return; if (whole) viaMemory(v); v.play().catch(() => {}); };
+const slim = matchMedia('(max-width:900px) and (min-height:481px)'), pick = v => slim.matches && v.alt || v.name;   // data-p: the clip for an upright screen
 const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.seen = e.isIntersecting; clearTimeout(v.late); v.late = 0; if (!v.seen) { v.pause(); return; } wide.matches && !v.first && v.closest('.slide').querySelectorAll('video').length > 1 ? v.late = setTimeout(start, 500, v) : start(v); }));   // several clips start only once the slide has arrived
 setInterval(() => { if (!document.hidden) for (const v of $$('.slide video')) if (v.seen && v.paused && !v.held && !v.late && !v.controls) start(v); }, 600);   // a clip that is in view never stands still
 setInterval(() => { if (!document.hidden) for (const v of $$('.slide video')) {   // Safari sometimes has the whole file and still does not start: load it again
   if (!v.seen || v.held || v.paused || v.controls || v.networkState === 2 || v.currentTime !== v.was) { v.was = v.currentTime; v.still = 0; }
   else if (++v.still >= 3) { v.still = 0; v.load(); v.play().catch(() => {}); }
 } }, 600);
-const clip = (host, name) => {
+const clip = (host, name, alt) => {
   const v = document.createElement('video');
-  Object.assign(v, {poster: `media/${name}.jpg`, muted: true, loop: true, playsInline: true, preload: 'none', controls: calm && !host.closest('a')}); load(v, file(name));
+  Object.assign(v, {name, alt}); Object.assign(v, {poster: `media/${pick(v)}.jpg`, muted: true, loop: true, playsInline: true, preload: 'none', controls: calm && !host.closest('a')}); load(v, file(pick(v)));
   near.observe(v); return v;
 };
-const watch = (b, name) => b.onclick = () => { load(player, file(name)); film.showModal(); player.play().catch(() => {}); };
+const show = (url, again = false) => { film.classList.remove('pic'); film.classList.toggle('peek', again); player.controls = !again; player.loop = again; load(player, url); film.showModal(); player.play().catch(() => {}); };
+const watch = (b, name) => b.onclick = () => show(file(name));
 for (const f of $$('figure')) {
   const cap = document.createElement('figcaption'), shot = document.createElement('div');
-  cap.append(...f.childNodes); shot.className = 'shot'; shot.dataset.clip = f.dataset.v; if (f.dataset.r) f.style.setProperty('--r', f.dataset.r);
-  const v = clip(f, f.dataset.v); v.setAttribute('aria-label', cap.textContent.trim() || f.closest('section').querySelector('h1,h2').textContent); shot.append(v);
+  cap.append(...f.childNodes); shot.className = 'shot'; shot.dataset.clip = f.dataset.v; if (f.dataset.r) f.style.setProperty('--r', f.dataset.r); if (f.dataset.pr) f.style.setProperty('--pr', f.dataset.pr);
+  const v = clip(f, f.dataset.v, f.dataset.p); v.setAttribute('aria-label', cap.textContent.trim() || f.closest('section').querySelector('h1,h2').textContent); shot.append(v);
   f.append(shot); if (cap.textContent.trim()) f.append(cap);
+  if (!f.closest('a')) shot.onclick = () => { if (!wide.matches && !v.controls) show(v.url, true); };   // small on a phone: a tap shows it larger
 }
 for (const b of $$('.bleed')) { b.dataset.clip = b.dataset.v; const v = clip(b, b.dataset.v); v.setAttribute('aria-label', b.closest('section').querySelector('h2').textContent); b.append(v); }
+slim.onchange = () => { for (const v of $$('.slide video')) if (v.alt) { v.poster = `media/${pick(v)}.jpg`; load(v, file(pick(v))); if (v.seen) start(v); } };
 for (const b of $$('button[data-film]')) watch(b, b.dataset.film);
+const zooms = $$('.zoom'), canZoom = () => { for (const b of zooms) b.disabled = wide.matches; }; canZoom(); wide.addEventListener('change', canZoom);
+for (const b of zooms) b.onclick = () => { const i = film.querySelector('img'); i.src = b.dataset.big; i.alt = b.querySelector('img').alt; film.classList.remove('peek'); film.classList.add('pic'); film.showModal(); film.scrollTop = 0; };
 film.querySelector('button').onclick = () => film.close();
-film.onclick = e => { if (e.target === film) film.close(); };
+film.onclick = e => { if (e.target === film || e.target.matches('img,.peek video')) film.close(); };
 film.onclose = () => { if (film.open) return; player.pause(); player.url = ''; player.removeAttribute('src'); player.load(); };
 
 // ---- what moves on each slide: headline words, then the blocks below, in reading order ----
-const split = el => { for (const n of [...el.childNodes]) { if (n.nodeType === 1) { split(n); continue; } const f = document.createDocumentFragment(); for (const w of n.data.split(/(\s+)/)) { if (!w) continue; if (/^\s+$/.test(w)) { f.append(' '); continue; } const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } n.replaceWith(f); } };
-const BOX = '.first,.side,.text,.title,.row,.mosaic,.mosaic>div,.grid4,.map,.facts,.steps,.papers,.posts,.layers,.bars,.links,.work,.kit,.row>div:not(.gl):not(.card)';
+const split = el => { for (const n of [...el.childNodes]) { if (n.nodeType === 1) { split(n); continue; } const f = document.createDocumentFragment(); for (const w of n.data.split(/([ \t\r\n]+)/)) { if (!w) continue; if (/^\s+$/.test(w)) { f.append(' '); continue; } const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } n.replaceWith(f); } };
+const BOX = '.first,.heads,.six,.keys,.side,.text,.title,.sixty,.row,.mosaic,.mosaic>div,.grid4,.map,.facts,.steps,.papers,.posts,.tops,.layers,.bars,.links,.work,.kit,.row>div:not(.gl):not(.card)';
 const parts = slides.map(s => {
   $$('h1,h2', s).forEach(split); const P = [];
   const walk = e => { for (const c of e.children) { if (/^H[12]$/.test(c.tagName)) continue; if (c.matches(BOX)) walk(c); else P.push(c); } }; walk(s.querySelector('.in')); return {words: $$('h1 .w,h2 .w', s), blocks: P};
@@ -435,7 +531,8 @@ const enter = (i, d, from) => {   // from: {rect, radius, time} of the clip that
   for (const b of blocks) {
     const shot = b.matches('figure') && b.querySelector('.shot'), cap = b.querySelector?.('figcaption');
     if (from && shot && shot.dataset.clip === from.clip) { if (cap) run(cap, [{opacity: 0}, {opacity: 1}], {duration: 600, delay: 700}); continue; }
-    if (b.matches('figure,.gl,.map>a,img')) run(b, [{opacity: 0, transform: `translateY(${rise * 1.5}px) scale(.93)`}, {opacity: 1, offset: .45}, {opacity: 1, transform: 'none'}], {duration: 1250, delay: lead - 40 + m++ * 85});
+    if (from && b.contains(from.el)) { const t = b.querySelector('span'); if (t) run(t, [{opacity: 0}, {opacity: 1}], {duration: 600, delay: 700}); continue; }
+    if (b.matches('figure,.gl,.map>a,.tops>a,img')) run(b, [{opacity: 0, transform: `translateY(${rise * 1.5}px) scale(.93)`}, {opacity: 1, offset: .45}, {opacity: 1, transform: 'none'}], {duration: 1250, delay: lead - 40 + m++ * 85});
     else run(b, [{opacity: 0, transform: `translateY(${d * 26}px)`}, {opacity: 1, transform: 'none'}], {duration: 900, delay: after + n++ * 65});
   }
   $$('.n', s).forEach(count); $$('.bars i', s).forEach((b, k) => run(b, [{transform: 'scaleX(0)'}, {transform: 'none'}], {duration: 1300, delay: after + 200 + k * 140}));
@@ -448,7 +545,7 @@ const leave = (s, d, kept) => {
 };
 const announce = i => dispatchEvent(new CustomEvent('deck', {detail: {slide: slides[i], near: slides.slice(Math.max(0, i - 1), i + 3)}}));
 const mark = i => {
-  now = i; const s = slides[i], dark = s.matches('.open,.full'); document.body.classList.toggle('sheet', wide.matches && !!s.querySelector('.gl')); $('#count').textContent = `${i + 1} / ${slides.length}`; nav.classList.toggle('dark', dark && wide.matches); document.body.classList.toggle('toned', dark && wide.matches); document.body.classList.toggle('ended', wide.matches && s.matches('.end'));
+  now = i; const s = slides[i], dark = s.matches('.open,.full'); document.body.classList.toggle('sheet', wide.matches && !!s.querySelector('.gl:not(.paper)')); $('#count').textContent = `${i + 1} / ${slides.length}`; nav.classList.toggle('dark', dark && wide.matches); document.body.classList.toggle('toned', dark && wide.matches); document.body.classList.toggle('ended', wide.matches && s.matches('.end'));
   let k = i; while (k > 0 && !('nav' in slides[k].dataset)) k--; for (const a of $$('a', nav)) a.hash === '#' + slides[k].id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   const a = nav.querySelector('[aria-current]'), h = $('#here'); h.style.opacity = a ? 1 : 0; if (!a) return;   // the last slide has no link
   h.style.width = a.offsetWidth + 'px'; h.style.transform = `translateX(${a.offsetLeft}px)`; if (!wide.matches) nav.scrollTo({left: a.offsetLeft - 60, behavior: calm ? 'auto' : 'smooth'});
@@ -492,7 +589,7 @@ for (const k of ['pointermove', 'pointerdown', 'focusin']) addEventListener(k, (
 // ---- phones and small windows: a normal page whose slides come in once ----
 const seen = new IntersectionObserver(es => es.forEach(e => { if (!wide.matches && e.isIntersecting) { const i = slides.indexOf(e.target); mark(i); } }), {rootMargin: '-50% 0px -50% 0px'}), first = new IntersectionObserver(es => es.forEach(e => { if (wide.matches || !e.isIntersecting || e.target.shown) return; e.target.shown = true; const i = slides.indexOf(e.target); announce(i); if (!calm) enter(i, 1, null); }), {threshold: .12});
 slides.forEach(s => { seen.observe(s); first.observe(s); });
-const mode = () => { settle(); const i = Math.max(0, now); document.body.classList.toggle('deck', wide.matches); slides.forEach(s => s.classList.remove('on')); if (wide.matches) { for (const v of $$('.slide video')) if (v.url?.includes('/m/')) load(v, big(v.url)); now = -1; go(i); } else { document.body.classList.remove('toned', 'sheet', 'ended'); nav.classList.remove('dark'); if (now > 0) slides[i].scrollIntoView({behavior: 'instant'}); } };
+const mode = () => { settle(); const i = Math.max(0, now); document.body.classList.toggle('deck', wide.matches); slides.forEach(s => s.classList.remove('on')); if (wide.matches) { for (const v of $$('.slide video')) if (v.url?.includes('/m/')) load(v, file(pick(v))); now = -1; go(i); } else { document.body.classList.remove('toned', 'sheet', 'ended'); nav.classList.remove('dark'); if (now > 0) slides[i].scrollIntoView({behavior: 'instant'}); } };
 const h = location.hash.slice(1), at = /^\d+$/.test(h) ? h - 1 : slides.findIndex(s => s.id && s.id === h); now = Math.max(0, Math.min(slides.length - 1, at)); wide.onchange = mode;
 mode();   // slides at once; the 3D file may still be on its way, so its scene is asked for again when it is there
 if (document.readyState !== 'complete') addEventListener('DOMContentLoaded', () => { if (wide.matches && now >= 0) announce(now); });
